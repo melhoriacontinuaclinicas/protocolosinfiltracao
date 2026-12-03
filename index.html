@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolos de Infiltração — Acompanhamento de Treinamento</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0B1F3A',
+            institutional: '#0054A6',
+            highlight: '#F37021',
+            bglight: '#F4F6F9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (XLSX) CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F6F9;
+      color: #1E293B;
+    }
+    /* Custom scrollbar suave */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .pulse-dot {
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .sortable-th {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    .sortable-th:hover {
+      background-color: #E2E8F0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== HEADER EXECUTIVO ==================== -->
+  <header class="bg-[#0B1F3A] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Título e Subtítulo -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0054A6] to-[#F37021] flex items-center justify-center shrink-0 shadow-inner">
+            <i class="fa-solid fa-syringe text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Protocolos de Infiltração
+              </h1>
+              <!-- Badge de Status da Conexão -->
+              <span id="connectionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="connectionText">Modo Demonstração</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5 text-xs sm:text-sm text-slate-300">
+              <span>Painel de Acompanhamento Nacional — Ortopedia e Traumatologia</span>
+              <span class="hidden sm:inline text-slate-500">•</span>
+              <span id="lastUpdateText" class="text-slate-400 text-xs flex items-center gap-1">
+                <i class="fa-regular fa-clock"></i> Atualizado às --:--:--
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnRefresh" onclick="atualizarDadosAgora()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#0054A6] hover:bg-[#004488] text-white transition shadow-sm cursor-pointer">
+            <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+            <span>Atualizar Agora</span>
+          </button>
+
+          <button onclick="abrirModalImportar()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+            <i class="fa-solid fa-file-excel text-emerald-400"></i>
+            <span>Importar Planilhas (.xlsx/.csv)</span>
+          </button>
+
+          <button onclick="abrirModalSupabase()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#F37021] hover:bg-[#d95f17] text-white transition shadow-sm cursor-pointer">
+            <i class="fa-solid fa-database"></i>
+            <span>Configurar Supabase</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. CARDS DE KPI (5 CARDS) -->
+    <section aria-label="Indicadores Principais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- KPI 1: Total Base -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#0B1F3A]"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Ortopedistas</span>
+          <div class="w-9 h-9 rounded-lg bg-[#0B1F3A]/10 text-[#0B1F3A] flex items-center justify-center">
+            <i class="fa-solid fa-user-doctor"></i>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div id="kpiTotal" class="text-3xl font-extrabold text-[#0B1F3A]">0</div>
+          <p class="text-xs text-slate-500 mt-1">Base ativa no filtro atual</p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Agendados -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#F37021]"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Agendados</span>
+          <div class="w-9 h-9 rounded-lg bg-[#F37021]/10 text-[#F37021] flex items-center justify-center">
+            <i class="fa-regular fa-calendar-check"></i>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex items-baseline gap-2">
+            <span id="kpiAgendados" class="text-3xl font-extrabold text-[#F37021]">0</span>
+            <span id="kpiAgendadosPct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#F37021]/10 text-[#F37021]">0%</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Sobre o total da base</p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Treinados -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Treinados</span>
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex items-baseline gap-2">
+            <span id="kpiTreinados" class="text-3xl font-extrabold text-emerald-600">0</span>
+            <span id="kpiTreinadosPct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700">0%</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Frequência confirmada</p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Pendentes -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-400"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pendentes</span>
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex items-baseline gap-2">
+            <span id="kpiPendentes" class="text-3xl font-extrabold text-slate-700">0</span>
+            <span id="kpiPendentesPct" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0%</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Sem agendamento/treino</p>
+        </div>
+      </div>
+
+      <!-- KPI 5: Taxa de Conversão -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-[#0054A6]"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Taxa Conversão</span>
+          <div class="w-9 h-9 rounded-lg bg-[#0054A6]/10 text-[#0054A6] flex items-center justify-center">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div id="kpiConversao" class="text-3xl font-extrabold text-[#0054A6]">0%</div>
+          <p class="text-xs text-slate-500 mt-1">Treinados / Total Agendados</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BARRA DE FILTROS INTELIGENTE -->
+    <section aria-label="Filtros" class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-[#0B1F3A] flex items-center gap-2">
+          <i class="fa-solid fa-filter text-[#0054A6]"></i>
+          Filtros Inteligentes
+        </h2>
+        <button onclick="limparFiltros()" class="text-xs font-semibold text-[#0054A6] hover:text-[#F37021] transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-eraser"></i> Limpar Filtros
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+        <!-- UF -->
+        <div class="lg:col-span-2">
+          <label for="filterUF" class="block text-xs font-semibold text-slate-600 mb-1">UF</label>
+          <select id="filterUF" onchange="onUFChange()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-[#0054A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20 transition">
+            <option value="">Todas as UFs (21)</option>
+          </select>
+        </div>
+
+        <!-- Filial -->
+        <div class="lg:col-span-3">
+          <label for="filterFilial" class="block text-xs font-semibold text-slate-600 mb-1">Filial</label>
+          <select id="filterFilial" onchange="onFilialChange()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-[#0054A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20 transition">
+            <option value="">Todas as Filiais</option>
+          </select>
+        </div>
+
+        <!-- Unidade -->
+        <div class="lg:col-span-3">
+          <label for="filterUnidade" class="block text-xs font-semibold text-slate-600 mb-1">Unidade</label>
+          <select id="filterUnidade" onchange="aplicarFiltros()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-[#0054A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20 transition">
+            <option value="">Todas as Unidades</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="lg:col-span-2">
+          <label for="filterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+          <select id="filterStatus" onchange="aplicarFiltros()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-[#0054A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20 transition">
+            <option value="">Todos</option>
+            <option value="TREINADO">Treinado</option>
+            <option value="AGENDADO">Agendado</option>
+            <option value="PENDENTE">Pendente</option>
+          </select>
+        </div>
+
+        <!-- Busca Profissional -->
+        <div class="lg:col-span-2">
+          <label for="filterBusca" class="block text-xs font-semibold text-slate-600 mb-1">Profissional</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input
+              id="filterBusca"
+              type="text"
+              placeholder="BUSCAR NOME..."
+              oninput="this.value = this.value.toUpperCase(); aplicarFiltros();"
+              class="w-full rounded-lg border border-slate-300 bg-slate-50 pl-8 pr-3 py-2 text-sm text-slate-800 uppercase placeholder:normal-case focus:border-[#0054A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20 transition"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISUALIZAÇÕES (CHART.JS) -->
+    <section aria-label="Gráficos de Desempenho" class="space-y-6">
+      <!-- Linha 1: Gráfico UF (2/3) + Rosca Geral (1/3) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Gráfico 1: Barras Empilhadas por UF -->
+        <div class="lg:col-span-2 bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0B1F3A]">Evolução por UF</h3>
+              <p class="text-xs text-slate-500">Treinados, Agendados e Pendentes ordenados pelo volume total de médicos</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#10B981]"></span>Treinados</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F37021]"></span>Agendados</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#CBD5E1]"></span>Pendentes</span>
+            </div>
+          </div>
+          <div class="relative w-full h-80">
+            <canvas id="chartUF"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 2: Rosca Distribuição Geral -->
+        <div class="lg:col-span-1 bg-white rounded-xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-[#0B1F3A]">Distribuição Geral</h3>
+            <p class="text-xs text-slate-500">Percentual de cobertura sobre a base filtrada</p>
+          </div>
+          <div class="relative w-full h-64 flex-1 flex items-center justify-center">
+            <canvas id="chartDoughnut"></canvas>
+          </div>
+          <div id="doughnutLegend" class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha 2: Gráfico 3 - Top 10 Unidades com Maior Volume de Pendentes -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="chart3Title" class="text-base font-bold text-[#0B1F3A]">Top 10 Unidades com Maior Volume de Pendentes</h3>
+            <p id="chart3Subtitle" class="text-xs text-slate-500">Foco prioritário para ações de convocação e agendamento</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+            <button id="btnModeUnidades" onclick="setChart3Mode('unidades')" class="px-3 py-1.5 rounded-md bg-white text-[#0B1F3A] shadow-sm transition cursor-pointer">
+              Top 10 Pendentes (Unidades)
+            </button>
+            <button id="btnModeFiliais" onclick="setChart3Mode('filiais')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-[#0B1F3A] transition cursor-pointer">
+              Progresso por Filial (%)
+            </button>
+          </div>
+        </div>
+        <div class="relative w-full h-72">
+          <canvas id="chartTopUnidades"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TABELA DETALHADA DE PROFISSIONAIS -->
+    <section aria-label="Tabela de Profissionais" class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-[#0B1F3A]">Relação Detalhada de Ortopedistas</h3>
+          <p id="tableCountInfo" class="text-xs text-slate-500 mt-0.5">Exibindo 0 registros</p>
+        </div>
+        <button onclick="exportarCSV()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0B1F3A] hover:bg-[#16355e] text-white transition shadow-sm cursor-pointer">
+          <i class="fa-solid fa-download"></i>
+          <span>Exportar CSV (Filtro Atual)</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100/80 text-slate-600 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('uf')">
+                UF <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('filial')">
+                Filial <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('unidade')">
+                Unidade <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('profissional')">
+                Profissional <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('status')">
+                Status <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('data_agendamento')">
+                Data Agendamento <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+              <th class="py-3 px-4 sortable-th" onclick="ordenarTabela('data_frequencia')">
+                Data Frequência <i class="fa-solid fa-sort ml-1 text-slate-400"></i>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+            <!-- Linhas geradas via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginação -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+        <div id="paginationInfo">Página 1 de 1</div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnPrevPage" onclick="mudarPagina(-1)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition cursor-pointer">
+            <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
+          </button>
+          <button id="btnNextPage" onclick="mudarPagina(1)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition cursor-pointer">
+            Próxima <i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Protocolos de Infiltração — Gestão de Treinamento Nacional (Ortopedia e Traumatologia)</span>
+      <span>Sincronização automática ativa a cada 60s quando conectado ao Supabase</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: IMPORTAR PLANILHAS ==================== -->
+  <div id="modalImportar" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-excel text-emerald-400 text-lg"></i>
+          <h3 class="font-bold text-base">Importar Planilhas (.xlsx / .csv)</h3>
+        </div>
+        <button onclick="fecharModalImportar()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Carregue as planilhas locais para cruzamento instantâneo no navegador. O sistema normaliza automaticamente os nomes (maiúsculas e sem acentos) para cruzar <strong>Base</strong>, <strong>Agendados</strong> e <strong>Frequência</strong>.
+        </p>
+
+        <!-- Input 1: Base -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <label class="block text-xs font-bold text-[#0B1F3A] mb-1">1. Base de Médicos Ortopedistas (Opcional se já carregada)</label>
+          <p class="text-[11px] text-slate-500 mb-2">Colunas esperadas: UF, Filial, Unidade, Profissional (ou Nome)</p>
+          <input id="fileBase" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0054A6] file:text-white hover:file:bg-[#004488] cursor-pointer" />
+        </div>
+
+        <!-- Input 2: Agendados -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <label class="block text-xs font-bold text-[#F37021] mb-1">2. Planilha de Agendados (Forms)</label>
+          <p class="text-[11px] text-slate-500 mb-2">Colunas esperadas: Profissional (ou Nome) e Data Agendamento (ou Data)</p>
+          <input id="fileAgendados" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#F37021] file:text-white hover:file:bg-[#d95f17] cursor-pointer" />
+        </div>
+
+        <!-- Input 3: Frequência -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <label class="block text-xs font-bold text-emerald-700 mb-1">3. Planilha de Frequência / Conclusão (Forms)</label>
+          <p class="text-[11px] text-slate-500 mb-2">Colunas esperadas: Profissional (ou Nome) e Data Frequência (ou Data)</p>
+          <input id="fileFrequencia" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button onclick="fecharModalImportar()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="processarPlanilhasLocais()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#0054A6] hover:bg-[#004488] text-white transition shadow-sm cursor-pointer">
+          <i class="fa-solid fa-gears mr-1"></i> Processar e Cruzar Dados
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIGURAR SUPABASE ==================== -->
+  <div id="modalSupabase" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-database text-[#F37021] text-lg"></i>
+          <h3 class="font-bold text-base">Configurar Conexão Supabase</h3>
+        </div>
+        <button onclick="fecharModalSupabase()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Etapa 1: Autenticação de Administrador -->
+      <div id="supabaseAuthStep" class="p-6 space-y-4">
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+          <i class="fa-solid fa-shield-halved text-lg text-amber-600"></i>
+          <span>Área restrita. Informe a senha de administrador para gerenciar as credenciais de banco de dados em tempo real.</span>
+        </div>
+
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">Senha de Administrador</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            placeholder="Digite a senha..."
+            onkeydown="if(event.key === 'Enter') validarSenhaAdmin();"
+            class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0054A6] focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20"
+          />
+          <p id="adminAuthError" class="text-xs text-red-600 font-medium mt-1.5 hidden">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> Senha incorreta. Tente novamente.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="fecharModalSupabase()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+            Cancelar
+          </button>
+          <button onclick="validarSenhaAdmin()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#0B1F3A] hover:bg-[#16355e] text-white transition cursor-pointer">
+            Desbloquear <i class="fa-solid fa-unlock-keyhole ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Etapa 2: Formulário de Credenciais -->
+      <div id="supabaseConfigStep" class="p-6 space-y-4 hidden">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          O painel consultará a view REST <code class="bg-slate-100 px-1.5 py-0.5 rounded text-[#0054A6] font-semibold">vw_dashboard_infiltracao</code> automaticamente a cada 60 segundos.
+        </p>
+
+        <div>
+          <label for="inputSupabaseUrl" class="block text-xs font-bold text-slate-700 mb-1">SUPABASE_URL</label>
+          <input
+            id="inputSupabaseUrl"
+            type="url"
+            placeholder="https://seu-projeto.supabase.co"
+            class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0054A6] focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20"
+          />
+        </div>
+
+        <div>
+          <label for="inputSupabaseKey" class="block text-xs font-bold text-slate-700 mb-1">SUPABASE_ANON_KEY</label>
+          <input
+            id="inputSupabaseKey"
+            type="password"
+            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+            class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#0054A6] focus:outline-none focus:ring-2 focus:ring-[#0054A6]/20"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+          <button onclick="desconectarSupabase()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition cursor-pointer">
+            <i class="fa-solid fa-plug-circle-xmark mr-1"></i> Usar Modo Demonstração
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="fecharModalSupabase()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+              Cancelar
+            </button>
+            <button onclick="salvarConfiguracoesSupabase()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#0054A6] hover:bg-[#004488] text-white transition shadow-sm cursor-pointer">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Configurações
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. UTILITÁRIOS E NORMALIZAÇÃO
+    // =========================================================================
+
+    /**
+     * Normaliza strings para cruzamento perfeito entre Base, Agendados e Frequência:
+     * aplica trim(), toUpperCase() e remove acentos/diacríticos.
+     */
+    function normalizarTexto(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .trim()
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Exibe notificação toast elegante (sem usar alert())
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-red-600 text-white',
+        warning: 'bg-[#F37021] text-white',
+        info: 'bg-[#0B1F3A] text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-xmark',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function formatarHoraAtual() {
+      const now = new Date();
+      return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    // =========================================================================
+    // 2. GERADOR DE BASE REALISTA (EXATAMENTE 904 MÉDICOS NAS 21 UFs)
+    // =========================================================================
+    const DISTRIBUICAO_UF = [
+      { uf: 'SP', qtd: 312, filiais: [
+        { nome: 'SAO PAULO - NDI SP', unidades: ['UNIDADE AVANCADA SALVALUS', 'CENTRO CLINICO TATUAPE', 'CENTRO CLINICO SANTO AMARO', 'CENTRO CLINICO OSASCO', 'CENTRO CLINICO GUARULHOS'] },
+        { nome: 'CAMPINAS - INTERIOR SP', unidades: ['CENTRO CLINICO CAMPINAS', 'UNIDADE AVANCADA JUNDIAI', 'CENTRO CLINICO SOROCABA'] }
+      ]},
+      { uf: 'PE', qtd: 68, filiais: [
+        { nome: 'RECIFE', unidades: ['CLÍNICA BARÃO DE ITAMARACÁ', 'CLÍNICA DERBY', 'CLÍNICA BOA VIAGEM'] },
+        { nome: 'CARUARU', unidades: ['CLÍNICA CARUARU CENTRO'] }
+      ]},
+      { uf: 'CE', qtd: 64, filiais: [
+        { nome: 'FORTALEZA', unidades: ['CLÍNICA BARÃO DE STUDART', 'CLÍNICA ALDEOTA', 'CLÍNICA BEZERRA DE MENEZES'] },
+        { nome: 'JUAZEIRO DO NORTE', unidades: ['CLÍNICA CARIRI'] }
+      ]},
+      { uf: 'BA', qtd: 61, filiais: [
+        { nome: 'SALVADOR', unidades: ['CLÍNICA COSTA AZUL', 'CLÍNICA ITAIGARA', 'CLÍNICA GARIBALDI'] },
+        { nome: 'FEIRA DE SANTANA', unidades: ['CLÍNICA FEIRA CENTRO'] }
+      ]},
+      { uf: 'MG', qtd: 57, filiais: [
+        { nome: 'BELO HORIZONTE', unidades: ['CLÍNICA MINERVA', 'CLÍNICA SAVASSI', 'CLÍNICA CONTAGEM'] },
+        { nome: 'UBERLANDIA', unidades: ['CLÍNICA UBERLANDIA SUL'] }
+      ]},
+      { uf: 'RN', qtd: 44, filiais: [
+        { nome: 'NATAL', unidades: ['CLÍNICA TIROL', 'CLÍNICA PETROPOLIS'] },
+        { nome: 'MOSSORÓ', unidades: ['CLÍNICA RODOLFO FERNANDES'] }
+      ]},
+      { uf: 'AM', qtd: 37, filiais: [
+        { nome: 'MANAUS', unidades: ['CLÍNICA VIEIRALVES', 'CLÍNICA CACHOEIRINHA'] }
+      ]},
+      { uf: 'GO', qtd: 36, filiais: [
+        { nome: 'GOIANIA', unidades: ['CLÍNICA C-139', 'CLÍNICA SETOR BUENO'] },
+        { nome: 'ANAPOLIS', unidades: ['CLÍNICA ANAPOLIS CENTRO'] }
+      ]},
+      { uf: 'RJ', qtd: 34, filiais: [
+        { nome: 'RIO DE JANEIRO - NDI RJ', unidades: ['CLÍNICA UNIDADE AVANCADA CIDADE NOVA RJ', 'CENTRO CLINICO BARRA DA TIJUCA', 'CENTRO CLINICO NITEROI'] }
+      ]},
+      { uf: 'PA', qtd: 34, filiais: [
+        { nome: 'BELÉM', unidades: ['CLÍNICA LOMAS VALENTINO', 'CLÍNICA NAZARÉ'] }
+      ]},
+      { uf: 'PR', qtd: 24, filiais: [
+        { nome: 'CURITIBA', unidades: ['CENTRO CLINICO BATEL', 'CENTRO CLINICO PORTAO'] },
+        { nome: 'LONDRINA', unidades: ['CLÍNICA LONDRINA CENTRO'] }
+      ]},
+      { uf: 'SC', qtd: 22, filiais: [
+        { nome: 'FLORIANOPOLIS', unidades: ['CLÍNICA ILHA CENTRO'] },
+        { nome: 'JOINVILLE', unidades: ['CLÍNICA JOINVILLE NORTE'] }
+      ]},
+      { uf: 'RS', qtd: 21, filiais: [
+        { nome: 'PORTO ALEGRE', unidades: ['CENTRO CLINICO MOINHOS', 'CLÍNICA CANOAS'] }
+      ]},
+      { uf: 'AL', qtd: 17, filiais: [
+        { nome: 'MACEIÓ', unidades: ['CLÍNICA FERNANDES LIMA', 'CLÍNICA PONTA VERDE'] }
+      ]},
+      { uf: 'MS', qtd: 16, filiais: [
+        { nome: 'CAMPO GRANDE', unidades: ['CLÍNICA AFONSO PENA'] }
+      ]},
+      { uf: 'PI', qtd: 16, filiais: [
+        { nome: 'TERESINA', unidades: ['CLÍNICA DIB TAJRA', 'CLÍNICA JOQUEI'] }
+      ]},
+      { uf: 'SE', qtd: 13, filiais: [
+        { nome: 'ARACAJU', unidades: ['CLÍNICA JARDINS'] }
+      ]},
+      { uf: 'PB', qtd: 11, filiais: [
+        { nome: 'JOAO PESSOA', unidades: ['CLÍNICA EPITACIO PESSOA'] }
+      ]},
+      { uf: 'MA', qtd: 8, filiais: [
+        { nome: 'SAO LUIS', unidades: ['CLÍNICA RENASCENCA'] }
+      ]},
+      { uf: 'DF', qtd: 8, filiais: [
+        { nome: 'BRASILIA', unidades: ['CLÍNICA ASA SUL', 'CLÍNICA TAGUATINGA'] }
+      ]},
+      { uf: 'MT', qtd: 1, filiais: [
+        { nome: 'CUIABA', unidades: ['CLÍNICA CUIABA CENTRO'] }
+      ]}
+    ];
+
+    const PRIMEIROS_NOMES = [
+      'ALEXANDRE', 'ANDRE', 'ANTONIO', 'BRUNO', 'CARLOS', 'DANIEL', 'DIEGO', 'EDUARDO',
+      'FABIO', 'FELIPE', 'FERNANDO', 'GABRIEL', 'GUSTAVO', 'HENRIQUE', 'IGOR', 'JOAO',
+      'JOSE', 'LEONARDO', 'LUCAS', 'MARCELO', 'MARCOS', 'MATEUS', 'PAULO', 'PEDRO',
+      'RAFAEL', 'RICARDO', 'RODRIGO', 'SERGIO', 'THIAGO', 'VINICIUS', 'AMANDA', 'ANA',
+      'BEATRIZ', 'CAMILA', 'CAROLINA', 'FERNANDA', 'JULIANA', 'LARISSA', 'LETICIA',
+      'MARIANA', 'NATALIA', 'PATRICIA', 'PRISCILA', 'RENATA', 'VANESSA'
+    ];
+
+    const SOBRENOMES = [
+      'SILVA', 'SANTOS', 'OLIVEIRA', 'SOUZA', 'RODRIGUES', 'FERREIRA', 'ALVES', 'PEREIRA',
+      'LIMA', 'GOMES', 'COSTA', 'RIBEIRO', 'MARTINS', 'CARVALHO', 'ALMEIDA', 'LOPES',
+      'SOARES', 'FERNANDES', 'VIEIRA', 'BARBOSA', 'ROCHA', 'DIAS', 'NASCIMENTO', 'ANDRADE',
+      'MOREIRA', 'NUNES', 'MARQUES', 'MACHADO', 'MENDES', 'FREITAS', 'CARDOSO', 'RAMOS',
+      'GONCALVES', 'SANTANA', 'TEIXEIRA', 'ARAUJO', 'CAVALCANTI', 'MONTEIRO', 'MELO', 'MOURA'
+    ];
+
+    // Gerador pseudo-aleatório determinístico para dados consistentes
+    function seededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function() {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function gerarBaseDemonstracao() {
+      const rand = seededRandom(20261202);
+      const dados = [];
+      let idCounter = 1;
+
+      DISTRIBUICAO_UF.forEach((itemUF) => {
+        for (let i = 0; i < itemUF.qtd; i++) {
+          const filialObj = itemUF.filiais[Math.floor(rand() * itemUF.filiais.length)];
+          const unidade = filialObj.unidades[Math.floor(rand() * filialObj.unidades.length)];
+
+          const n1 = PRIMEIROS_NOMES[Math.floor(rand() * PRIMEIROS_NOMES.length)];
+          const s1 = SOBRENOMES[Math.floor(rand() * SOBRENOMES.length)];
+          const s2 = SOBRENOMES[Math.floor(rand() * SOBRENOMES.length)];
+          const profissional = `DR(A). ${n1} ${s1} ${s2 !== s1 ? s2 : 'FILHO'}`;
+
+          // Distribuição realista: ~38% Treinados, ~24% Agendados, ~38% Pendentes
+          const rStatus = rand();
+          let status = 'PENDENTE';
+          let data_agendamento = '';
+          let data_frequencia = '';
+
+          if (rStatus < 0.38) {
+            status = 'TREINADO';
+            const diaAg = String(Math.floor(rand() * 20) + 1).padStart(2, '0');
+            const diaFr = String(Math.min(28, Number(diaAg) + Math.floor(rand() * 5) + 1)).padStart(2, '0');
+            data_agendamento = `${diaAg}/11/2026`;
+            data_frequencia = `${diaFr}/11/2026`;
+          } else if (rStatus < 0.62) {
+            status = 'AGENDADO';
+            const diaAg = String(Math.floor(rand() * 25) + 3).padStart(2, '0');
+            data_agendamento = `${diaAg}/12/2026`;
+          }
+
+          dados.push({
+            id: idCounter++,
+            uf: itemUF.uf,
+            filial: filialObj.nome,
+            unidade: unidade,
+            profissional: profissional,
+            status: status,
+            data_agendamento: data_agendamento,
+            data_frequencia: data_frequencia
+          });
+        }
+      });
+
+      return dados;
+    }
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+    let allData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 25;
+    let sortCol = 'uf';
+    let sortAsc = true;
+    let chart3Mode = 'unidades'; // 'unidades' ou 'filiais'
+    let autoRefreshInterval = null;
+
+    // Instâncias Chart.js
+    let chartUFInstance = null;
+    let chartDoughnutInstance = null;
+    let chartTopUnidadesInstance = null;
+
+    // =========================================================================
+    // 4. INTEGRAÇÃO SUPABASE & CARREGAMENTO DE DADOS
+    // =========================================================================
+    function getSupabaseConfig() {
+      return {
+        url: localStorage.getItem('infiltracao_supabase_url') || '',
+        key: localStorage.getItem('infiltracao_supabase_key') || ''
+      };
+    }
+
+    function atualizarBadgeConexao(conectado) {
+      const badge = document.getElementById('connectionBadge');
+      const dot = document.getElementById('connectionDot');
+      const text = document.getElementById('connectionText');
+      const lastUpdate = document.getElementById('lastUpdateText');
+
+      if (conectado) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
+        text.textContent = 'Conectado ao Supabase — Tempo Real';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.textContent = 'Modo Demonstração';
+      }
+
+      lastUpdate.innerHTML = `<i class="fa-regular fa-clock"></i> Atualizado às ${formatarHoraAtual()}`;
+    }
+
+    async function carregarDadosSupabase(silencioso = false) {
+      const { url, key } = getSupabaseConfig();
+      if (!url || !key) {
+        atualizarBadgeConexao(false);
+        return false;
+      }
+
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('fa-spin');
+
+      try {
+        const cleanUrl = url.replace(/\/+$/, '');
+        const endpoint = `${cleanUrl}/rest/v1/vw_dashboard_infiltracao?select=*`;
+
+        const response = await fetch(endpoint, {
+          method: 'GET',
+          headers: {
+            'apikey': key,
+            'Authorization': `Bearer ${key}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} — Verifique a URL, chave ou permissões da view vw_dashboard_infiltracao.`);
+        }
+
+        const rows = await response.json();
+        if (!Array.isArray(rows)) {
+          throw new Error('Formato de resposta inválido do Supabase.');
+        }
+
+        // Normaliza os registros vindos do Supabase
+        allData = rows.map((r, idx) => {
+          const st = normalizarTexto(r.status || 'PENDENTE');
+          let statusFinal = 'PENDENTE';
+          if (st.includes('TREINADO') || st.includes('CONCLU') || st.includes('PRESENTE')) statusFinal = 'TREINADO';
+          else if (st.includes('AGENDADO')) statusFinal = 'AGENDADO';
+
+          return {
+            id: r.id || idx + 1,
+            uf: normalizarTexto(r.uf || 'N/I'),
+            filial: (r.filial || 'NÃO INFORMADA').toString().trim().toUpperCase(),
+            unidade: (r.unidade || 'NÃO INFORMADA').toString().trim().toUpperCase(),
+            profissional: (r.profissional || r.nome || 'SEM NOME').toString().trim().toUpperCase(),
+            status: statusFinal,
+            data_agendamento: r.data_agendamento || '',
+            data_frequencia: r.data_frequencia || ''
+          };
+        });
+
+        atualizarBadgeConexao(true);
+        popularSelectUF();
+        aplicarFiltros();
+        iniciarAutoRefresh();
+
+        if (!silencioso) {
+          showToast(`Sincronizado com Supabase (${allData.length} registros).`, 'success');
+        }
+        return true;
+      } catch (err) {
+        console.error('Erro Supabase:', err);
+        atualizarBadgeConexao(false);
+        if (!silencioso) {
+          showToast(`Erro ao conectar ao Supabase: ${err.message}`, 'error');
+        }
+        return false;
+      } finally {
+        icon.classList.remove('fa-spin');
+      }
+    }
+
+    function iniciarAutoRefresh() {
+      if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+      const { url, key } = getSupabaseConfig();
+      if (url && key) {
+        autoRefreshInterval = setInterval(() => {
+          carregarDadosSupabase(true);
+        }, 60000); // 60 segundos
+      }
+    }
+
+    async function atualizarDadosAgora() {
+      const { url, key } = getSupabaseConfig();
+      if (url && key) {
+        await carregarDadosSupabase(false);
+      } else {
+        const icon = document.getElementById('refreshIcon');
+        icon.classList.add('fa-spin');
+        setTimeout(() => {
+          icon.classList.remove('fa-spin');
+          atualizarBadgeConexao(false);
+          aplicarFiltros();
+          showToast('Painel atualizado (Modo Demonstração).', 'info');
+        }, 400);
+      }
+    }
+
+    // =========================================================================
+    // 5. FILTROS DINÂMICOS (UF -> FILIAL -> UNIDADE -> STATUS -> BUSCA)
+    // =========================================================================
+    function popularSelectUF() {
+      const selectUF = document.getElementById('filterUF');
+      const valorAtual = selectUF.value;
+      const ufs = [...new Set(allData.map(d => d.uf))].sort();
+
+      selectUF.innerHTML = `<option value="">Todas as UFs (${ufs.length})</option>`;
+      ufs.forEach(uf => {
+        const opt = document.createElement('option');
+        opt.value = uf;
+        opt.textContent = uf;
+        selectUF.appendChild(opt);
+      });
+
+      if (ufs.includes(valorAtual)) selectUF.value = valorAtual;
+      popularSelectFilial();
+    }
+
+    function popularSelectFilial() {
+      const uf = document.getElementById('filterUF').value;
+      const selectFilial = document.getElementById('filterFilial');
+      const valorAtual = selectFilial.value;
+
+      const base = uf ? allData.filter(d => d.uf === uf) : allData;
+      const filiais = [...new Set(base.map(d => d.filial))].sort();
+
+      selectFilial.innerHTML = `<option value="">Todas as Filiais (${filiais.length})</option>`;
+      filiais.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        selectFilial.appendChild(opt);
+      });
+
+      if (filiais.includes(valorAtual)) selectFilial.value = valorAtual;
+      popularSelectUnidade();
+    }
+
+    function popularSelectUnidade() {
+      const uf = document.getElementById('filterUF').value;
+      const filial = document.getElementById('filterFilial').value;
+      const selectUnidade = document.getElementById('filterUnidade');
+      const valorAtual = selectUnidade.value;
+
+      let base = allData;
+      if (uf) base = base.filter(d => d.uf === uf);
+      if (filial) base = base.filter(d => d.filial === filial);
+
+      const unidades = [...new Set(base.map(d => d.unidade))].sort();
+
+      selectUnidade.innerHTML = `<option value="">Todas as Unidades (${unidades.length})</option>`;
+      unidades.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        selectUnidade.appendChild(opt);
+      });
+
+      if (unidades.includes(valorAtual)) selectUnidade.value = valorAtual;
+    }
+
+    function onUFChange() {
+      popularSelectFilial();
+      aplicarFiltros();
+    }
+
+    function onFilialChange() {
+      popularSelectUnidade();
+      aplicarFiltros();
+    }
+
+    function limparFiltros() {
+      document.getElementById('filterUF').value = '';
+      popularSelectFilial();
+      document.getElementById('filterFilial').value = '';
+      popularSelectUnidade();
+      document.getElementById('filterUnidade').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterBusca').value = '';
+      aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+      const uf = document.getElementById('filterUF').value;
+      const filial = document.getElementById('filterFilial').value;
+      const unidade = document.getElementById('filterUnidade').value;
+      const status = document.getElementById('filterStatus').value;
+      const buscaNorm = normalizarTexto(document.getElementById('filterBusca').value);
+
+      filteredData = allData.filter(item => {
+        if (uf && item.uf !== uf) return false;
+        if (filial && item.filial !== filial) return false;
+        if (unidade && item.unidade !== unidade) return false;
+        if (status && item.status !== status) return false;
+        if (buscaNorm && !normalizarTexto(item.profissional).includes(buscaNorm)) return false;
+        return true;
+      });
+
+      currentPage = 1;
+      ordenarDadosInterno();
+      atualizarKPIs();
+      atualizarGraficos();
+      renderizarTabela();
+    }
+
+    // =========================================================================
+    // 6. ATUALIZAÇÃO DE KPIs
+    // =========================================================================
+    function atualizarKPIs() {
+      const total = filteredData.length;
+      const treinados = filteredData.filter(d => d.status === 'TREINADO').length;
+      const agendadosApenas = filteredData.filter(d => d.status === 'AGENDADO').length;
+      const pendentes = filteredData.filter(d => d.status === 'PENDENTE').length;
+
+      // Total de agendados inclui quem agendou e ainda aguarda + quem agendou e concluiu
+      const totalAgendadosComTreinados = agendadosApenas + treinados;
+
+      const pctAgendados = total > 0 ? ((agendadosApenas / total) * 100).toFixed(1) : '0.0';
+      const pctTreinados = total > 0 ? ((treinados / total) * 100).toFixed(1) : '0.0';
+      const pctPendentes = total > 0 ? ((pendentes / total) * 100).toFixed(1) : '0.0';
+      const taxaConversao = totalAgendadosComTreinados > 0
+        ? ((treinados / totalAgendadosComTreinados) * 100).toFixed(1)
+        : '0.0';
+
+      document.getElementById('kpiTotal').textContent = total.toLocaleString('pt-BR');
+      document.getElementById('kpiAgendados').textContent = agendadosApenas.toLocaleString('pt-BR');
+      document.getElementById('kpiAgendadosPct').textContent = `${pctAgendados}%`;
+
+      document.getElementById('kpiTreinados').textContent = treinados.toLocaleString('pt-BR');
+      document.getElementById('kpiTreinadosPct').textContent = `${pctTreinados}%`;
+
+      document.getElementById('kpiPendentes').textContent = pendentes.toLocaleString('pt-BR');
+      document.getElementById('kpiPendentesPct').textContent = `${pctPendentes}%`;
+
+      document.getElementById('kpiConversao').textContent = `${taxaConversao}%`;
+    }
+
+    // =========================================================================
+    // 7. GRÁFICOS COM CHART.JS
+    // =========================================================================
+
+    // Plugin customizado para texto central no Doughnut
+    const centerTextPlugin = {
+      id: 'centerText',
+      beforeDraw(chart) {
+        if (chart.config.type !== 'doughnut') return;
+        const { ctx, chartArea: { top, bottom, left, right } } = chart;
+        const centerX = (left + right) / 2;
+        const centerY = (top + bottom) / 2;
+        const pct = chart.options.plugins.centerText?.text || '0%';
+
+        ctx.save();
+        ctx.font = '800 26px Inter, sans-serif';
+        ctx.fillStyle = '#0B1F3A';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pct, centerX, centerY - 8);
+
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#64748B';
+        ctx.fillText('TREINADOS', centerX, centerY + 14);
+        ctx.restore();
+      }
+    };
+    Chart.register(centerTextPlugin);
+
+    function atualizarGraficos() {
+      renderChartUF();
+      renderChartDoughnut();
+      renderChart3();
+    }
+
+    function renderChartUF() {
+      const mapUF = {};
+      filteredData.forEach(d => {
+        if (!mapUF[d.uf]) mapUF[d.uf] = { uf: d.uf, treinado: 0, agendado: 0, pendente: 0, total: 0 };
+        if (d.status === 'TREINADO') mapUF[d.uf].treinado++;
+        else if (d.status === 'AGENDADO') mapUF[d.uf].agendado++;
+        else mapUF[d.uf].pendente++;
+        mapUF[d.uf].total++;
+      });
+
+      const sorted = Object.values(mapUF).sort((a, b) => b.total - a.total);
+      const labels = sorted.map(x => x.uf);
+      const dataTreinado = sorted.map(x => x.treinado);
+      const dataAgendado = sorted.map(x => x.agendado);
+      const dataPendente = sorted.map(x => x.pendente);
+
+      const ctx = document.getElementById('chartUF').getContext('2d');
+      if (chartUFInstance) chartUFInstance.destroy();
+
+      chartUFInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Treinados', data: dataTreinado, backgroundColor: '#10B981', borderRadius: 3 },
+            { label: 'Agendados', data: dataAgendado, backgroundColor: '#F37021', borderRadius: 3 },
+            { label: 'Pendentes', data: dataPendente, backgroundColor: '#CBD5E1', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              backgroundColor: '#0B1F3A',
+              padding: 10,
+              cornerRadius: 8
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } },
+            y: { stacked: true, border: { display: false }, grid: { color: '#F1F5F9' }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderChartDoughnut() {
+      const total = filteredData.length;
+      const treinados = filteredData.filter(d => d.status === 'TREINADO').length;
+      const agendados = filteredData.filter(d => d.status === 'AGENDADO').length;
+      const pendentes = filteredData.filter(d => d.status === 'PENDENTE').length;
+
+      const pctTreinados = total > 0 ? ((treinados / total) * 100).toFixed(1) : '0.0';
+      const pctAgendados = total > 0 ? ((agendados / total) * 100).toFixed(1) : '0.0';
+      const pctPendentes = total > 0 ? ((pendentes / total) * 100).toFixed(1) : '0.0';
+
+      const ctx = document.getElementById('chartDoughnut').getContext('2d');
+      if (chartDoughnutInstance) chartDoughnutInstance.destroy();
+
+      chartDoughnutInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Treinados', 'Agendados', 'Pendentes'],
+          datasets: [{
+            data: [treinados, agendados, pendentes],
+            backgroundColor: ['#10B981', '#F37021', '#CBD5E1'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: {
+            legend: { display: false },
+            centerText: { text: `${pctTreinados}%` },
+            tooltip: {
+              backgroundColor: '#0B1F3A',
+              padding: 10,
+              cornerRadius: 8
+            }
+          }
+        }
+      });
+
+      document.getElementById('doughnutLegend').innerHTML = `
+        <div>
+          <div class="text-xs font-bold text-emerald-600">${pctTreinados}%</div>
+          <div class="text-[11px] text-slate-500">Treinados</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-[#F37021]">${pctAgendados}%</div>
+          <div class="text-[11px] text-slate-500">Agendados</div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-500">${pctPendentes}%</div>
+          <div class="text-[11px] text-slate-500">Pendentes</div>
+        </div>
+      `;
+    }
+
+    function setChart3Mode(mode) {
+      chart3Mode = mode;
+      const btnU = document.getElementById('btnModeUnidades');
+      const btnF = document.getElementById('btnModeFiliais');
+
+      if (mode === 'unidades') {
+        btnU.className = 'px-3 py-1.5 rounded-md bg-white text-[#0B1F3A] shadow-sm transition cursor-pointer';
+        btnF.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-[#0B1F3A] transition cursor-pointer';
+        document.getElementById('chart3Title').textContent = 'Top 10 Unidades com Maior Volume de Pendentes';
+        document.getElementById('chart3Subtitle').textContent = 'Foco prioritário para ações de convocação e agendamento';
+      } else {
+        btnF.className = 'px-3 py-1.5 rounded-md bg-white text-[#0B1F3A] shadow-sm transition cursor-pointer';
+        btnU.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-[#0B1F3A] transition cursor-pointer';
+        document.getElementById('chart3Title').textContent = 'Top 10 Filiais — Percentual de Treinados (%)';
+        document.getElementById('chart3Subtitle').textContent = 'Ranking de conclusão do treinamento por filial';
+      }
+      renderChart3();
+    }
+
+    function renderChart3() {
+      const ctx = document.getElementById('chartTopUnidades').getContext('2d');
+      if (chartTopUnidadesInstance) chartTopUnidadesInstance.destroy();
+
+      if (chart3Mode === 'unidades') {
+        const mapUnid = {};
+        filteredData.forEach(d => {
+          if (d.status === 'PENDENTE') {
+            const key = `${d.unidade} (${d.uf})`;
+            mapUnid[key] = (mapUnid[key] || 0) + 1;
+          }
+        });
+
+        const top10 = Object.entries(mapUnid)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 10);
+
+        chartTopUnidadesInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: top10.map(x => x[0]),
+            datasets: [{
+              label: 'Médicos Pendentes',
+              data: top10.map(x => x[1]),
+              backgroundColor: '#0054A6',
+              borderRadius: 6,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { backgroundColor: '#0B1F3A', padding: 10, cornerRadius: 8 }
+            },
+            scales: {
+              x: { grid: { color: '#F1F5F9' }, ticks: { precision: 0, font: { size: 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } }
+            }
+          }
+        });
+      } else {
+        const mapFilial = {};
+        filteredData.forEach(d => {
+          const key = `${d.filial} (${d.uf})`;
+          if (!mapFilial[key]) mapFilial[key] = { total: 0, treinados: 0 };
+          mapFilial[key].total++;
+          if (d.status === 'TREINADO') mapFilial[key].treinados++;
+        });
+
+        const top10 = Object.entries(mapFilial)
+          .map(([nome, obj]) => ({ nome, pct: Number(((obj.treinados / obj.total) * 100).toFixed(1)) }))
+          .sort((a, b) => b.pct - a.pct)
+          .slice(0, 10);
+
+        chartTopUnidadesInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: top10.map(x => x.nome),
+            datasets: [{
+              label: '% Treinados',
+              data: top10.map(x => x.pct),
+              backgroundColor: '#10B981',
+              borderRadius: 6,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0B1F3A',
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: { label: (ctx) => `${ctx.raw}% treinados` }
+              }
+            },
+            scales: {
+              x: { max: 100, grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%', font: { size: 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. TABELA, ORDENAÇÃO, PAGINAÇÃO E EXPORTAÇÃO CSV
+    // =========================================================================
+    function ordenarTabela(col) {
+      if (sortCol === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortCol = col;
+        sortAsc = true;
+      }
+      ordenarDadosInterno();
+      renderizarTabela();
+    }
+
+    function ordenarDadosInterno() {
+      filteredData.sort((a, b) => {
+        const valA = normalizarTexto(a[sortCol] || '');
+        const valB = normalizarTexto(b[sortCol] || '');
+        if (valA < valB) return sortAsc ? -1 : 1;
+        if (valA > valB) return sortAsc ? 1 : -1;
+        return 0;
+      });
+    }
+
+    function renderizarTabela() {
+      const tbody = document.getElementById('tableBody');
+      const total = filteredData.length;
+      const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filteredData.slice(start, start + ITEMS_PER_PAGE);
+
+      document.getElementById('tableCountInfo').textContent =
+        `Exibindo ${total === 0 ? 0 : start + 1}–${Math.min(start + ITEMS_PER_PAGE, total)} de ${total.toLocaleString('pt-BR')} profissionais`;
+
+      document.getElementById('paginationInfo').textContent = `Página ${currentPage} de ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+      document.getElementById('btnNextPage').disabled = currentPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-400 text-sm">
+              <i class="fa-solid fa-folder-open text-2xl mb-2 block"></i>
+              Nenhum profissional encontrado com os filtros selecionados.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(item => {
+        let badgeHtml = '';
+        if (item.status === 'TREINADO') {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check text-[10px]"></i> TREINADO</span>`;
+        } else if (item.status === 'AGENDADO') {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-[#F37021]"><i class="fa-regular fa-clock text-[10px]"></i> AGENDADO</span>`;
+        } else {
+          badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600"><i class="fa-solid fa-minus text-[10px]"></i> PENDENTE</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3 px-4 font-bold text-[#0B1F3A]">${item.uf}</td>
+            <td class="py-3 px-4 text-xs sm:text-sm">${item.filial}</td>
+            <td class="py-3 px-4 text-xs sm:text-sm">${item.unidade}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${item.profissional}</td>
+            <td class="py-3 px-4">${badgeHtml}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${item.data_agendamento || '—'}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${item.data_frequencia || '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function mudarPagina(delta) {
+      currentPage += delta;
+      renderizarTabela();
+    }
+
+    function exportarCSV() {
+      if (filteredData.length === 0) {
+        showToast('Não há dados para exportar.', 'warning');
+        return;
+      }
+
+      const headers = ['UF', 'Filial', 'Unidade', 'Profissional', 'Status', 'Data Agendamento', 'Data Frequencia'];
+      const rows = filteredData.map(d => [
+        d.uf, d.filial, d.unidade, d.profissional, d.status, d.data_agendamento || '', d.data_frequencia || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `protocolos_infiltracao_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exportado CSV com ${filteredData.length} registros.`, 'success');
+    }
+
+    // =========================================================================
+    // 9. IMPORTAÇÃO LOCAL DE PLANILHAS (SHEETJS)
+    // =========================================================================
+    function abrirModalImportar() {
+      const m = document.getElementById('modalImportar');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function fecharModalImportar() {
+      const m = document.getElementById('modalImportar');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function lerPlanilhaArquivo(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+            resolve(json);
+          } catch (err) {
+            reject(err);
+          }
+        };
+        reader.onerror = () => reject(new Error('Erro ao ler o arquivo.'));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    function extrairCampo(row, possíveisNomes) {
+      const keys = Object.keys(row);
+      for (const p of possíveisNomes) {
+        const found = keys.find(k => normalizarTexto(k).includes(p));
+        if (found && row[found] !== undefined && row[found] !== '') {
+          return String(row[found]).trim();
+        }
+      }
+      return '';
+    }
+
+    async function processarPlanilhasLocais() {
+      const fBase = document.getElementById('fileBase').files[0];
+      const fAg = document.getElementById('fileAgendados').files[0];
+      const fFreq = document.getElementById('fileFrequencia').files[0];
+
+      if (!fBase && !fAg && !fFreq) {
+        showToast('Selecione pelo menos uma planilha para importar.', 'warning');
+        return;
+      }
+
+      try {
+        // 1. Se enviou nova Base, substitui allData
+        if (fBase) {
+          const rowsBase = await lerPlanilhaArquivo(fBase);
+          allData = rowsBase.map((r, idx) => ({
+            id: idx + 1,
+            uf: normalizarTexto(extrairCampo(r, ['UF', 'ESTADO']) || 'N/I'),
+            filial: (extrairCampo(r, ['FILIAL', 'REGIONAL', 'CIDADE']) || 'NÃO INFORMADA').toUpperCase(),
+            unidade: (extrairCampo(r, ['UNIDADE', 'CLINICA', 'LOCAL']) || 'NÃO INFORMADA').toUpperCase(),
+            profissional: (extrairCampo(r, ['PROFISSIONAL', 'MEDICO', 'NOME']) || 'SEM NOME').toUpperCase(),
+            status: 'PENDENTE',
+            data_agendamento: '',
+            data_frequencia: ''
+          })).filter(x => x.profissional !== 'SEM NOME');
+        }
+
+        // 2. Cruzamento com Agendados
+        if (fAg) {
+          const rowsAg = await lerPlanilhaArquivo(fAg);
+          const mapAg = new Map();
+          rowsAg.forEach(r => {
+            const nome = normalizarTexto(extrairCampo(r, ['PROFISSIONAL', 'MEDICO', 'NOME']));
+            const data = extrairCampo(r, ['DATA AGENDAMENTO', 'AGENDAMENTO', 'DATA']);
+            if (nome) mapAg.set(nome, data || 'Agendado');
+          });
+
+          allData.forEach(item => {
+            const key = normalizarTexto(item.profissional);
+            if (mapAg.has(key)) {
+              item.data_agendamento = mapAg.get(key);
+              if (item.status !== 'TREINADO') item.status = 'AGENDADO';
+            }
+          });
+        }
+
+        // 3. Cruzamento com Frequência
+        if (fFreq) {
+          const rowsFreq = await lerPlanilhaArquivo(fFreq);
+          const mapFreq = new Map();
+          rowsFreq.forEach(r => {
+            const nome = normalizarTexto(extrairCampo(r, ['PROFISSIONAL', 'MEDICO', 'NOME']));
+            const data = extrairCampo(r, ['DATA FREQUENCIA', 'FREQUENCIA', 'CONCLUSAO', 'DATA']);
+            if (nome) mapFreq.set(nome, data || 'Confirmado');
+          });
+
+          allData.forEach(item => {
+            const key = normalizarTexto(item.profissional);
+            if (mapFreq.has(key)) {
+              item.data_frequencia = mapFreq.get(key);
+              item.status = 'TREINADO';
+            }
+          });
+        }
+
+        popularSelectUF();
+        aplicarFiltros();
+        fecharModalImportar();
+        showToast(`Planilhas processadas com sucesso! Base atual: ${allData.length} profissionais.`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast(`Erro ao processar planilhas: ${err.message}`, 'error');
+      }
+    }
+
+    // =========================================================================
+    // 10. MODAL DE CONFIGURAÇÃO DO SUPABASE (COM SENHA ADMIN)
+    // =========================================================================
+    function abrirModalSupabase() {
+      const m = document.getElementById('modalSupabase');
+      document.getElementById('supabaseAuthStep').classList.remove('hidden');
+      document.getElementById('supabaseConfigStep').classList.add('hidden');
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminAuthError').classList.add('hidden');
+
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+    }
+
+    function fecharModalSupabase() {
+      const m = document.getElementById('modalSupabase');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function validarSenhaAdmin() {
+      const input = document.getElementById('adminPasswordInput').value;
+      const err = document.getElementById('adminAuthError');
+
+      if (input === 'admin123') {
+        err.classList.add('hidden');
+        document.getElementById('supabaseAuthStep').classList.add('hidden');
+        document.getElementById('supabaseConfigStep').classList.remove('hidden');
+
+        const { url, key } = getSupabaseConfig();
+        document.getElementById('inputSupabaseUrl').value = url;
+        document.getElementById('inputSupabaseKey').value = key;
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    async function salvarConfiguracoesSupabase() {
+      const url = document.getElementById('inputSupabaseUrl').value.trim();
+      const key = document.getElementById('inputSupabaseKey').value.trim();
+
+      if (!url || !key) {
+        showToast('Preencha a SUPABASE_URL e a SUPABASE_ANON_KEY.', 'warning');
+        return;
+      }
+
+      localStorage.setItem('infiltracao_supabase_url', url);
+      localStorage.setItem('infiltracao_supabase_key', key);
+
+      fecharModalSupabase();
+      await carregarDadosSupabase(false);
+    }
+
+    function desconectarSupabase() {
+      localStorage.removeItem('infiltracao_supabase_url');
+      localStorage.removeItem('infiltracao_supabase_key');
+      if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+
+      allData = gerarBaseDemonstracao();
+      atualizarBadgeConexao(false);
+      popularSelectUF();
+      aplicarFiltros();
+      fecharModalSupabase();
+      showToast('Retornado ao Modo Demonstração (904 médicos).', 'info');
+    }
+
+    // =========================================================================
+    // 11. INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      const { url, key } = getSupabaseConfig();
+      if (url && key) {
+        const ok = await carregarDadosSupabase(true);
+        if (!ok) {
+          allData = gerarBaseDemonstracao();
+          atualizarBadgeConexao(false);
+          popularSelectUF();
+          aplicarFiltros();
+        }
+      } else {
+        allData = gerarBaseDemonstracao();
+        atualizarBadgeConexao(false);
+        popularSelectUF();
+        aplicarFiltros();
+      }
+    });
+  </script>
+</body>
+</html>
