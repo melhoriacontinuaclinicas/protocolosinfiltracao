@@ -9,52 +9,52 @@
        DESIGN TOKENS — PALETA CORPORATIVA HAPVIDA (100% INLINE, ZERO CDN)
        ========================================================================= */
     :root {
-      --navy: #0B2545;
-      --navy-mid: #123661;
-      --navy-light: #1B4B82;
-      --teal: #00829B;
-      --blue: #0D6EFD;
-      --blue-dark: #0B5ED7;
+      --navy-1: #0f2942;
+      --navy-2: #163a5c;
+      --teal: #00829b;
+      --blue: #0d6efd;
+      --blue-dark: #0b5ed7;
 
-      --bg-page: #F1F5F9;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F8FAFC;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
 
-      --text-main: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #64748B;
+      --text-main: #0f172a;
+      --text-sec: #334155;
+      --text-muted: #64748b;
 
       --emerald: #059669;
-      --emerald-bg: #ECFDF5;
-      --emerald-border: #A7F3D0;
-      --emerald-text: #065F46;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
 
-      --amber: #D97706;
-      --amber-bg: #FFFBEB;
-      --amber-border: #FDE68A;
-      --amber-text: #92400E;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
 
-      --slate: #64748B;
-      --slate-bg: #F1F5F9;
-      --slate-border: #CBD5E1;
+      --slate: #64748b;
+      --slate-bg: #f1f5f9;
+      --slate-border: #cbd5e1;
       --slate-text: #475569;
 
-      --red: #DC2626;
-      --red-bg: #FEF2F2;
-      --red-border: #FECACA;
-      --red-text: #991B1B;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --sky-text: #075985;
 
-      --info-bg: #EFF6FF;
-      --info-border: #93C5FD;
-      --info-text: #1E40AF;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #991b1b;
 
       --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
-      --shadow-md: 0 8px 20px rgba(11, 37, 69, 0.09);
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 66, 0.06), 0 1px 2px rgba(15, 41, 66, 0.04);
+      --shadow-md: 0 8px 20px rgba(15, 41, 66, 0.10);
       --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.30);
     }
 
@@ -80,14 +80,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    .hidden { display: none !important; }
+
     /* =========================================================================
        HEADER EXECUTIVO
        ========================================================================= */
     .header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 65%, #0D3D5C 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
+      color: #ffffff;
       padding: 16px 24px;
-      box-shadow: 0 4px 16px rgba(11, 37, 69, 0.22);
+      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.22);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -108,14 +110,14 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      flex: 1 1 440px;
+      flex: 1 1 460px;
       min-width: 0;
     }
 
     .brand-icon {
       width: 46px;
       height: 46px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
       display: flex;
       align-items: center;
@@ -124,10 +126,7 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.22);
     }
 
-    .brand-body {
-      min-width: 0;
-      flex: 1;
-    }
+    .brand-body { min-width: 0; flex: 1; }
 
     .brand-title-row {
       display: flex;
@@ -140,13 +139,13 @@
       font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
-    .header-subtitle {
+    .header-sub {
       margin-top: 4px;
-      font-size: 0.78rem;
-      color: #CBD5E1;
+      font-size: 0.77rem;
+      color: #cbd5e1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -159,31 +158,30 @@
       gap: 7px;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(255, 255, 255, 0.12);
-      color: #F8FAFC;
-      max-width: 100%;
+      color: #f8fafc;
+      cursor: pointer;
     }
 
     .status-pill.connected {
       background: rgba(5, 150, 105, 0.26);
       border-color: rgba(52, 211, 153, 0.55);
-      color: #A7F3D0;
+      color: #a7f3d0;
     }
 
     .status-pill.syncing {
       background: rgba(13, 110, 253, 0.30);
       border-color: rgba(147, 197, 253, 0.60);
-      color: #DBEAFE;
+      color: #dbeafe;
     }
 
     .status-pill.error {
-      background: rgba(220, 38, 38, 0.34);
+      background: rgba(220, 38, 38, 0.36);
       border-color: rgba(252, 165, 165, 0.65);
-      color: #FEE2E2;
-      cursor: pointer;
+      color: #fee2e2;
     }
 
     .status-dot {
@@ -203,32 +201,15 @@
       50% { opacity: 0.35; transform: scale(0.75); }
     }
 
-    .btn-diag-inline {
-      background: rgba(255, 255, 255, 0.20);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.40);
-      border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-left: 2px;
-    }
-
-    .btn-diag-inline:hover {
-      background: rgba(255, 255, 255, 0.32);
-    }
-
     .countdown-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 2px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #E2E8F0;
-      font-size: 0.72rem;
+      color: #e2e8f0;
+      font-size: 0.71rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
@@ -251,76 +232,45 @@
       min-height: 38px;
       padding: 8px 15px;
       border-radius: 10px;
-      font-size: 0.81rem;
+      font-size: 0.80rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
     }
 
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--blue);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--blue-dark);
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #FFFFFF;
-    }
-    .btn-teal:hover:not(:disabled) {
-      background: #006B80;
-    }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
 
     .btn-header-ghost {
       background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      color: #ffffff;
       border-color: rgba(255, 255, 255, 0.25);
     }
-    .btn-header-ghost:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.22);
-    }
+    .btn-header-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
 
-    .btn-navy {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-    .btn-navy:hover:not(:disabled) {
-      background: var(--navy-light);
-    }
+    .btn-navy { background: var(--navy-1); color: #ffffff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-2); }
 
     .btn-outline {
-      background: #FFFFFF;
-      color: var(--text-secondary);
+      background: #ffffff;
+      color: var(--text-sec);
       border-color: var(--border-strong);
     }
-    .btn-outline:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); color: var(--text-main); }
 
-    .btn-amber {
-      background: var(--amber);
-      color: #FFFFFF;
-    }
-    .btn-amber:hover:not(:disabled) {
-      background: #B45309;
-    }
+    .btn-sky { background: var(--sky); color: #ffffff; }
+    .btn-sky:hover:not(:disabled) { background: #0369a1; }
+
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
 
     /* =========================================================================
-       LAYOUT PRINCIPAL & BANNERS DE ALERTA
+       CONTAINER & BANNERS DE AUDITORIA
        ========================================================================= */
     .container {
       max-width: 1460px;
@@ -335,7 +285,7 @@
 
     .banner {
       border-radius: var(--radius-md);
-      padding: 14px 18px;
+      padding: 13px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -344,75 +294,66 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .banner-clickable { cursor: pointer; transition: background 0.15s ease; }
+
+    .banner-info {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--blue);
+    }
+
+    .banner-sky {
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-left: 5px solid var(--sky);
+    }
+    .banner-sky:hover { background: #e0f2fe; }
+
     .banner-amber {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       border-left: 5px solid var(--amber);
-      cursor: pointer;
-      transition: background 0.15s ease;
     }
-
-    .banner-amber:hover {
-      background: #FEF3C7;
-    }
-
-    .banner-info {
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      border-left: 5px solid var(--blue);
-    }
+    .banner-amber:hover { background: #fef3c7; }
 
     .banner-left {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       flex: 1 1 320px;
     }
 
     .banner-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       font-weight: 900;
-      font-size: 0.95rem;
     }
 
-    .banner-amber .banner-icon {
-      background: #FDE68A;
-      color: var(--amber-text);
-    }
+    .banner-info .banner-icon { background: #dbeafe; color: #1e40af; }
+    .banner-sky .banner-icon { background: #bae6fd; color: var(--sky-text); }
+    .banner-amber .banner-icon { background: #fde68a; color: var(--amber-text); }
 
-    .banner-info .banner-icon {
-      background: #DBEAFE;
-      color: var(--info-text);
-    }
+    .banner-title { font-size: 0.87rem; font-weight: 800; }
+    .banner-info .banner-title { color: var(--navy-1); }
+    .banner-sky .banner-title { color: #0c4a6e; }
+    .banner-amber .banner-title { color: #78350f; }
 
-    .banner-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .banner-amber .banner-title { color: #78350F; }
-    .banner-info .banner-title { color: var(--navy); }
-
-    .banner-desc {
-      font-size: 0.78rem;
-      margin-top: 2px;
-    }
-
+    .banner-desc { font-size: 0.76rem; margin-top: 2px; }
+    .banner-info .banner-desc { color: #1e40af; }
+    .banner-sky .banner-desc { color: var(--sky-text); }
     .banner-amber .banner-desc { color: var(--amber-text); }
-    .banner-info .banner-desc { color: var(--info-text); }
 
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(11, 37, 69, 0.08);
+      background: rgba(15, 41, 66, 0.08);
       padding: 1px 6px;
       border-radius: 5px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -438,11 +379,9 @@
     .kpi-card::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      left: 0; top: 0; bottom: 0;
       width: 5px;
-      background: var(--kpi-color, var(--navy));
+      background: var(--kpi-color, var(--navy-1));
     }
 
     .kpi-top {
@@ -454,7 +393,7 @@
     }
 
     .kpi-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -465,8 +404,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--kpi-bg, #F1F5F9);
-      color: var(--kpi-color, var(--navy));
+      background: var(--kpi-bg, #f1f5f9);
+      color: var(--kpi-color, var(--navy-1));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -484,7 +423,7 @@
       font-size: 2rem;
       font-weight: 800;
       line-height: 1.1;
-      color: var(--kpi-color, var(--navy));
+      color: var(--kpi-color, var(--navy-1));
       font-variant-numeric: tabular-nums;
     }
 
@@ -493,15 +432,15 @@
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--kpi-bg, #F1F5F9);
-      color: var(--kpi-color, var(--navy));
+      background: var(--kpi-bg, #f1f5f9);
+      color: var(--kpi-color, var(--navy-1));
       font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
       width: 100%;
       height: 7px;
-      background: #E2E8F0;
+      background: #e2e8f0;
       border-radius: 999px;
       margin: 12px 0 8px;
       overflow: hidden;
@@ -510,17 +449,14 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--kpi-color, var(--navy));
+      background: var(--kpi-color, var(--navy-1));
       transition: width 0.35s ease;
     }
 
-    .kpi-foot {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .kpi-foot { font-size: 0.74rem; color: var(--text-muted); }
 
     /* =========================================================================
-       CARDS & FILTROS EM CASCATA (7 CONTROLES + CHIPS ATIVOS)
+       CARDS & FILTROS EM CASCATA
        ========================================================================= */
     .card {
       background: var(--bg-card);
@@ -539,17 +475,8 @@
       margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .card-subtitle {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .card-title { font-size: 0.96rem; font-weight: 800; color: var(--navy-1); }
+    .card-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
     .filters-grid {
       display: grid;
@@ -557,19 +484,14 @@
       gap: 12px;
     }
 
-    .field-group {
-      min-width: 0;
-    }
-
-    .field-group.span-2 {
-      grid-column: span 2;
-    }
+    .field-group { min-width: 0; }
+    .field-group.span-2 { grid-column: span 2; }
 
     .field-group label {
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.7rem;
+      font-size: 0.70rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -587,12 +509,12 @@
 
     .control {
       width: 100%;
-      min-height: 39px;
+      min-height: 38px;
       padding: 8px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-subtle);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-main);
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -600,15 +522,15 @@
 
     .control:focus {
       border-color: var(--teal);
-      background: #FFFFFF;
+      background: #ffffff;
       box-shadow: 0 0 0 3px rgba(0, 130, 155, 0.15);
     }
 
     .control.active-filter {
       border-color: var(--teal);
-      background: #F0FDFA;
+      background: #f0fdfa;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--navy-1);
     }
 
     .active-chips-bar {
@@ -622,12 +544,10 @@
     }
 
     .chips-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-right: 2px;
     }
 
     .filter-chip {
@@ -636,27 +556,18 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      background: #E0F2FE;
+      background: #e0f2fe;
       color: #075985;
-      border: 1px solid #BAE6FD;
+      border: 1px solid #bae6fd;
     }
 
-    .filter-chip.chip-amber {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .filter-chip.chip-emerald {
-      background: var(--emerald-bg);
-      color: var(--emerald-text);
-      border-color: var(--emerald-border);
-    }
+    .filter-chip.chip-amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .filter-chip.chip-emerald { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
 
     .chip-remove {
-      background: rgba(15, 23, 42, 0.10);
+      background: rgba(15, 23, 42, 0.12);
       border: none;
       color: inherit;
       width: 18px;
@@ -665,19 +576,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
+      font-size: 0.80rem;
       font-weight: 900;
-      line-height: 1;
       cursor: pointer;
-      transition: background 0.12s ease;
     }
-
-    .chip-remove:hover {
-      background: rgba(15, 23, 42, 0.22);
-    }
+    .chip-remove:hover { background: rgba(15, 23, 42, 0.24); }
 
     /* =========================================================================
-       VISUALIZAÇÕES — LINHA 1 (3 CARDS) E LINHA 2 (CARD FULL-WIDTH DIÁRIO)
+       VISUALIZAÇÕES (LINHA 1: 3 CARDS | LINHA 2: DIÁRIO FULL-WIDTH)
        ========================================================================= */
     .charts-grid {
       display: grid;
@@ -685,11 +591,7 @@
       gap: 16px;
     }
 
-    .chart-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .chart-card { display: flex; flex-direction: column; min-width: 0; }
 
     .legend-inline {
       display: flex;
@@ -698,22 +600,11 @@
       gap: 10px;
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: var(--text-sec);
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
 
     .donut-wrap {
       display: flex;
@@ -743,31 +634,10 @@
       border: 1px solid transparent;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-
-    .donut-stat:hover {
-      border-color: var(--border-strong);
-      background: #FFFFFF;
-    }
-
-    .donut-stat-num {
-      font-size: 0.98rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .donut-stat-pct {
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .donut-stat-lbl {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .donut-stat:hover { border-color: var(--border-strong); background: #ffffff; }
+    .donut-stat-num { font-size: 0.98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .donut-stat-pct { font-size: 0.71rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+    .donut-stat-lbl { font-size: 0.70rem; font-weight: 700; color: var(--text-sec); margin-top: 2px; }
 
     .bars-scroll {
       display: flex;
@@ -787,29 +657,15 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.12s ease, border-color 0.12s ease;
     }
-
-    .uf-row:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border);
-    }
-
-    .uf-row.active {
-      background: #EFF6FF;
-      border-color: #93C5FD;
-    }
-
-    .uf-code {
-      font-size: 0.79rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
+    .uf-row:hover { background: var(--bg-subtle); border-color: var(--border); }
+    .uf-row.active { background: #eff6ff; border-color: #93c5fd; }
+    .uf-code { font-size: 0.79rem; font-weight: 800; color: var(--navy-1); }
 
     .stacked-track {
       width: 100%;
       height: 15px;
-      background: #E2E8F0;
+      background: #e2e8f0;
       border-radius: 6px;
       overflow: hidden;
       display: flex;
@@ -817,12 +673,12 @@
 
     .seg-tr { background: var(--emerald); height: 100%; transition: width 0.3s ease; }
     .seg-ag { background: var(--amber); height: 100%; transition: width 0.3s ease; }
-    .seg-pe { background: #94A3B8; height: 100%; transition: width 0.3s ease; }
+    .seg-pe { background: #94a3b8; height: 100%; transition: width 0.3s ease; }
 
     .uf-meta {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: var(--text-sec);
       text-align: right;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -836,18 +692,9 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.12s ease, border-color 0.12s ease;
     }
-
-    .unit-row:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border);
-    }
-
-    .unit-row.active {
-      background: #EFF6FF;
-      border-color: #93C5FD;
-    }
+    .unit-row:hover { background: var(--bg-subtle); border-color: var(--border); }
+    .unit-row.active { background: #eff6ff; border-color: #93c5fd; }
 
     .unit-top {
       display: flex;
@@ -857,50 +704,21 @@
       font-size: 0.74rem;
     }
 
-    .unit-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .unit-name-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .uf-mini-badge {
-      display: inline-block;
       padding: 1px 6px;
       border-radius: 5px;
-      background: #E2E8F0;
-      color: var(--navy);
+      background: #e2e8f0;
+      color: var(--navy-1);
       font-size: 0.67rem;
       font-weight: 800;
       flex-shrink: 0;
     }
+    .unit-name { font-weight: 700; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .unit-count { font-weight: 700; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
-    .unit-name {
-      font-weight: 700;
-      color: var(--text-main);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .unit-count {
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       CARD 4: AGENDADOS E TREINADOS POR DIA (FULL-WIDTH)
-       ========================================================================= */
-    .daily-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    /* Card 4: Diário */
+    .daily-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .tab-group {
       display: inline-flex;
@@ -914,89 +732,59 @@
     .tab-btn {
       border: none;
       background: transparent;
-      color: var(--text-secondary);
+      color: var(--text-sec);
       font-size: 0.75rem;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
     }
-
-    .tab-btn:hover {
-      color: var(--navy);
-    }
-
-    .tab-btn.active {
-      background: #FFFFFF;
-      color: var(--navy);
-      box-shadow: 0 1px 3px rgba(11, 37, 69, 0.12);
-    }
+    .tab-btn.active { background: #ffffff; color: var(--navy-1); box-shadow: 0 1px 3px rgba(15, 41, 66, 0.12); }
 
     .daily-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 410px;
+      max-height: 400px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
     .daily-row {
       display: grid;
-      grid-template-columns: 155px minmax(0, 1fr) auto;
+      grid-template-columns: 160px minmax(0, 1fr) auto;
       align-items: center;
       gap: 14px;
       padding: 10px 14px;
       border-radius: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
+    .daily-row:hover { background: #ffffff; border-color: var(--border-strong); }
+    .daily-row.active-day { background: #f0f9ff; border-color: var(--teal); }
 
-    .daily-row:hover {
-      background: #FFFFFF;
-      border-color: var(--border-strong);
-      box-shadow: 0 2px 6px rgba(11, 37, 69, 0.05);
-    }
-
-    .daily-row.active-day {
-      background: #F0F9FF;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px rgba(0, 130, 155, 0.12);
-    }
-
-    .daily-date-col {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
+    .daily-date-col { display: flex; flex-direction: column; gap: 2px; }
     .daily-date-main {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--navy-1);
       font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-
     .weekday-tag {
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 1px 6px;
       border-radius: 5px;
-      background: #E2E8F0;
-      color: var(--text-secondary);
+      background: #e2e8f0;
+      color: var(--text-sec);
     }
 
     .daily-unmatched-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       font-size: 0.69rem;
       font-weight: 700;
       color: var(--amber-text);
@@ -1009,126 +797,39 @@
       text-decoration-style: dotted;
     }
 
-    .daily-unmatched-note:hover {
-      color: #78350F;
-    }
+    .daily-bars-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .daily-bar-line { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px; }
+    .daily-bar-lbl { font-size: 0.69rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .daily-bar-track { width: 100%; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .daily-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .daily-bar-fill.ag { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); }
+    .daily-bar-fill.tr { background: linear-gradient(90deg, #10b981 0%, #059669 100%); }
 
-    .daily-bars-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .daily-bar-line {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-    }
-
-    .daily-bar-lbl {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .daily-bar-track {
-      width: 100%;
-      height: 11px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .daily-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .daily-bar-fill.ag { background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%); }
-    .daily-bar-fill.tr { background: linear-gradient(90deg, #10B981 0%, #059669 100%); }
-
-    .daily-actions-col {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
+    .daily-actions-col { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 
     .day-pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+    .day-pill-btn.pill-ag { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .day-pill-btn.pill-ag.selected { background: var(--amber); color: #ffffff; border-color: #b45309; }
+    .day-pill-btn.pill-tr { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .day-pill-btn.pill-tr.selected { background: var(--emerald); color: #ffffff; border-color: #047857; }
+    .day-pill-btn.is-zero { opacity: 0.45; cursor: default; }
 
-    .day-pill-btn:active {
-      transform: translateY(1px);
-    }
-
-    .day-pill-btn.pill-ag {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .day-pill-btn.pill-ag:hover {
-      background: #FEF3C7;
-      border-color: var(--amber);
-    }
-
-    .day-pill-btn.pill-ag.selected {
-      background: var(--amber);
-      color: #FFFFFF;
-      border-color: #B45309;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.30);
-    }
-
-    .day-pill-btn.pill-tr {
-      background: var(--emerald-bg);
-      color: var(--emerald-text);
-      border-color: var(--emerald-border);
-    }
-
-    .day-pill-btn.pill-tr:hover {
-      background: #D1FAE5;
-      border-color: var(--emerald);
-    }
-
-    .day-pill-btn.pill-tr.selected {
-      background: var(--emerald);
-      color: #FFFFFF;
-      border-color: #047857;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.30);
-    }
-
-    .day-pill-btn.is-zero {
-      opacity: 0.50;
-      cursor: default;
-    }
-
-    .empty-chart {
-      padding: 32px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
+    .empty-chart { padding: 32px 16px; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
 
     /* =========================================================================
-       TABELA NOMINAL DE MÉDICOS ORTOPEDISTAS
+       TABELA NOMINAL
        ========================================================================= */
     .table-card {
       background: var(--bg-card);
@@ -1148,30 +849,15 @@
       gap: 12px;
     }
 
-    .table-tools-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .table-tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      min-width: 920px;
-    }
+    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 940px; }
 
     thead th {
       background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 0.71rem;
+      color: var(--text-sec);
+      font-size: 0.70rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1180,65 +866,45 @@
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
-      transition: background 0.12s ease, color 0.12s ease;
     }
+    thead th:hover { background: #e2e8f0; color: var(--navy-1); }
 
-    thead th:hover {
-      background: #E2E8F0;
-      color: var(--navy);
-    }
-
-    .sort-indicator {
-      display: inline-block;
-      margin-left: 4px;
-      color: #94A3B8;
-      font-size: 0.72rem;
-    }
-
-    thead th.sorted .sort-indicator {
-      color: var(--navy);
-    }
+    .sort-indicator { margin-left: 4px; color: #94a3b8; font-size: 0.72rem; }
+    thead th.sorted .sort-indicator { color: var(--navy-1); }
 
     tbody td {
       padding: 10px 14px;
-      font-size: 0.81rem;
-      border-bottom: 1px solid #F1F5F9;
-      color: var(--text-main);
+      font-size: 0.80rem;
+      border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
-
-    tbody tr:hover {
-      background: #F8FAFC;
-    }
+    tbody tr:hover { background: #f8fafc; }
 
     .pill-status {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.70rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
       white-space: nowrap;
     }
+    .pill-TREINADO { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .pill-AGENDADO { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .pill-PENDENTE { background: var(--slate-bg); color: var(--slate-text); border: 1px solid var(--slate-border); }
 
-    .pill-TREINADO {
-      background: var(--emerald-bg);
-      color: var(--emerald-text);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .pill-AGENDADO {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-
-    .pill-PENDENTE {
-      background: var(--slate-bg);
-      color: var(--slate-text);
-      border: 1px solid var(--slate-border);
+    .badge-approx {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: var(--sky-bg);
+      color: var(--sky-text);
+      border: 1px solid var(--sky-border);
+      cursor: help;
     }
 
     .date-chip {
@@ -1246,29 +912,15 @@
       align-items: center;
       padding: 3px 9px;
       border-radius: 7px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       border: 1px solid transparent;
     }
-
-    .date-chip.ag {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-
-    .date-chip.tr {
-      background: var(--emerald-bg);
-      color: var(--emerald-text);
-      border-color: var(--emerald-border);
-    }
-
-    .date-muted {
-      color: #94A3B8;
-      font-weight: 600;
-    }
+    .date-chip.ag { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .date-chip.tr { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .date-muted { color: #94a3b8; font-weight: 600; }
 
     .pagination-bar {
       padding: 12px 20px;
@@ -1280,38 +932,30 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 0.79rem;
-      color: var(--text-secondary);
+      color: var(--text-sec);
     }
-
-    .pagination-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .pagination-btns { display: flex; align-items: center; gap: 8px; }
 
     /* =========================================================================
-       MODAIS (DIVERGÊNCIAS & DIAGNÓSTICO DE ERRO)
+       MODAIS, TOASTS E FOOTER
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.64);
+      background: rgba(15, 23, 42, 0.66);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 60;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
-      background: #FFFFFF;
+      background: #ffffff;
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 960px;
+      max-width: 1000px;
       max-height: 88vh;
       display: flex;
       flex-direction: column;
@@ -1319,54 +963,41 @@
       box-shadow: var(--shadow-modal);
       border: 1px solid var(--border);
     }
-
-    .modal-box.compact {
-      max-width: 600px;
-    }
+    .modal-box.compact { max-width: 620px; }
 
     .modal-header {
       padding: 15px 20px;
-      color: #FFFFFF;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--navy);
+      background: var(--navy-1);
     }
-
-    .modal-header.amber {
-      background: #B45309;
-    }
-
-    .modal-header.red {
-      background: #991B1B;
-    }
-
-    .modal-header h3 {
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
+    .modal-header.sky { background: #0369a1; }
+    .modal-header.amber { background: #b45309; }
+    .modal-header.red { background: #991b1b; }
+    .modal-header h3 { font-size: 0.95rem; font-weight: 800; }
 
     .modal-close {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.14);
       border: none;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 1.5rem;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.3rem;
       line-height: 1;
       cursor: pointer;
-      padding: 2px 6px;
     }
-
-    .modal-close:hover {
-      color: #FFFFFF;
-    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.26); }
 
     .modal-body {
       padding: 18px 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-footer {
@@ -1381,27 +1012,17 @@
     }
 
     .error-pre {
-      background: #0F172A;
-      color: #F8FAFC;
+      background: #0f172a;
+      color: #f8fafc;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1.5;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .diag-link {
-      color: var(--blue);
-      font-size: 0.79rem;
-      font-weight: 700;
-      word-break: break-all;
-    }
-
-    /* =========================================================================
-       TOASTS & FOOTER
-       ========================================================================= */
     .toast-stack {
       position: fixed;
       bottom: 18px;
@@ -1416,31 +1037,24 @@
     .toast {
       padding: 11px 15px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      color: #FFFFFF;
-      background: var(--navy);
+      color: #ffffff;
+      background: var(--navy-1);
       box-shadow: var(--shadow-md);
       border-left: 4px solid var(--blue);
-      transition: opacity 0.25s ease;
     }
-
-    .toast.success { border-left-color: #10B981; }
-    .toast.warning { background: #78350F; border-left-color: #FBBF24; }
-    .toast.error { background: #7F1D1D; border-left-color: #F87171; }
-
-    .hidden {
-      display: none !important;
-    }
+    .toast.success { border-left-color: #10b981; }
+    .toast.warning { background: #78350f; border-left-color: #fbbf24; }
+    .toast.error { background: #7f1d1d; border-left-color: #f87171; }
 
     footer {
-      background: #FFFFFF;
+      background: #ffffff;
       border-top: 1px solid var(--border);
       padding: 14px 24px;
       font-size: 0.75rem;
       color: var(--text-muted);
     }
-
     .footer-inner {
       max-width: 1460px;
       margin: 0 auto;
@@ -1452,62 +1066,30 @@
     }
 
     /* =========================================================================
-       RESPONSIVIDADE (DESKTOP -> TABLET -> MOBILE)
+       RESPONSIVIDADE
        ========================================================================= */
     @media (max-width: 1200px) {
-      .charts-grid {
-        grid-template-columns: 1fr;
-      }
-      .filters-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .field-group.span-2 {
-        grid-column: span 3;
-      }
+      .charts-grid { grid-template-columns: 1fr; }
+      .filters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .field-group.span-2 { grid-column: span 3; }
     }
 
     @media (max-width: 960px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .filters-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .field-group.span-2 {
-        grid-column: span 2;
-      }
-      .daily-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .daily-actions-col {
-        justify-content: flex-start;
-      }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field-group.span-2 { grid-column: span 2; }
+      .daily-row { grid-template-columns: 1fr; gap: 10px; }
+      .daily-actions-col { justify-content: flex-start; }
     }
 
     @media (max-width: 640px) {
-      .header {
-        padding: 14px 16px;
-      }
-      .container {
-        padding: 14px 14px 32px;
-      }
-      .header h1 {
-        font-size: 1.04rem;
-      }
-      .kpi-grid,
-      .filters-grid {
-        grid-template-columns: 1fr;
-      }
-      .field-group.span-2 {
-        grid-column: span 1;
-      }
-      .header-actions {
-        width: 100%;
-      }
-      .header-actions .btn {
-        flex: 1 1 auto;
-      }
+      .header { padding: 14px 16px; }
+      .container { padding: 14px 14px 32px; }
+      .header h1 { font-size: 1.04rem; }
+      .kpi-grid, .filters-grid { grid-template-columns: 1fr; }
+      .field-group.span-2 { grid-column: span 1; }
+      .header-actions { width: 100%; }
+      .header-actions .btn { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -1518,7 +1100,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="4" />
             <path d="M12 7v10" />
             <path d="M7 12h10" />
@@ -1527,13 +1109,12 @@
         <div class="brand-body">
           <div class="brand-title-row">
             <h1>Protocolos de Infiltração — Acompanhamento de Treinamento</h1>
-            <span id="statusPill" class="status-pill syncing" role="status" aria-live="polite">
+            <button id="statusPill" type="button" class="status-pill syncing" title="Clique para ver diagnóstico de conexão">
               <span class="status-dot"></span>
               <span id="statusText">Conectando ao Supabase...</span>
-              <button id="btnErrorDetails" type="button" class="btn-diag-inline hidden">Diagnóstico</button>
-            </span>
+            </button>
           </div>
-          <div class="header-subtitle">
+          <div class="header-sub">
             <span>Hapvida • Melhoria Contínua Clínicas Médicas • Ortopedia e Traumatologia</span>
             <span id="countdownPill" class="countdown-pill">Próx. sync em 60s</span>
           </div>
@@ -1563,29 +1144,43 @@
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
   <main class="container">
 
-    <!-- BANNER INFORMATIVO: BASE VAZIA NO SUPABASE -->
+    <!-- BANNER INFO: BASE VAZIA NO SUPABASE -->
     <div id="emptyBaseBanner" class="banner banner-info hidden" role="alert">
       <div class="banner-left">
         <div class="banner-icon" aria-hidden="true">i</div>
         <div>
           <div class="banner-title">Tabela da base de ortopedistas vazia no Supabase (0 registros)</div>
           <div class="banner-desc">
-            A tabela <span class="code-inline">base_ortopedistas_infiltracao</span> ainda não possui registros. Execute o script <span class="code-inline">python sync_infiltracao.py</span> para enviar a base oficial e clique em <strong>Atualizar Agora</strong>.
+            A tabela <span class="code-inline">base_ortopedistas_infiltracao</span> ainda não possui registros. Execute <span class="code-inline">python sync_infiltracao.py</span> no seu computador e clique em <strong>Atualizar Agora</strong>.
           </div>
         </div>
       </div>
       <button id="btnCheckEmptyBase" type="button" class="btn btn-primary">Verificar Novamente</button>
     </div>
 
-    <!-- BANNER ALERTA: REGISTROS SEM CORRESPONDÊNCIA EXATA NA BASE -->
-    <div id="unmatchedBanner" class="banner banner-amber hidden" role="button" tabindex="0">
+    <!-- BANNER AZUL: APROXIMAÇÕES AUTOMÁTICAS -->
+    <div id="approxBanner" class="banner banner-sky banner-clickable hidden" role="button" tabindex="0">
+      <div class="banner-left">
+        <div class="banner-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <div id="approxBannerTitle" class="banner-title">0 vínculo(s) identificados por nome aproximado — Conferir Aproximações</div>
+          <div class="banner-desc">Nomes parciais, sem último sobrenome, iniciais ou variações leves de grafia foram cruzados automaticamente em Agendamentos e Frequência.</div>
+        </div>
+      </div>
+      <span class="btn btn-sky" style="pointer-events: none;">Conferir Aproximações →</span>
+    </div>
+
+    <!-- BANNER ÂMBAR: DIVERGÊNCIAS -->
+    <div id="unmatchedBanner" class="banner banner-amber banner-clickable hidden" role="button" tabindex="0">
       <div class="banner-left">
         <div class="banner-icon" aria-hidden="true">!</div>
         <div>
-          <div id="unmatchedBannerTitle" class="banner-title">0 registros do Forms sem correspondência exata na base — Ver Lista</div>
-          <div class="banner-desc">
-            Esses profissionais responderam ao Forms de Agendamento ou Frequência, mas o nome não bateu exatamente com a base oficial (ex.: abreviação, erro de digitação ou médico fora da lista inicial). Clique para conferir e exportar.
-          </div>
+          <div id="unmatchedBannerTitle" class="banner-title">0 registro(s) do Forms sem correspondência na base — Ver Lista</div>
+          <div class="banner-desc">Clique para visualizar Origem, Nome (Forms), Clínica/Unidade, CRM, Data e Motivo, com pesquisa e exportação em CSV.</div>
         </div>
       </div>
       <span class="btn btn-amber" style="pointer-events: none;">Ver Lista →</span>
@@ -1593,16 +1188,11 @@
 
     <!-- 4 KPI CARDS -->
     <section class="kpi-grid" aria-label="Indicadores Executivos">
-      <article class="kpi-card" style="--kpi-color: #0B2545; --kpi-bg: #E2E8F0;">
+      <article class="kpi-card" style="--kpi-color: #0f2942; --kpi-bg: #e2e8f0;">
         <div class="kpi-top">
           <span class="kpi-label">Total de Médicos</span>
           <span class="kpi-icon-box" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </span>
         </div>
         <div class="kpi-value-row">
@@ -1613,14 +1203,11 @@
         <div class="kpi-foot">Ortopedistas elegíveis no recorte atual</div>
       </article>
 
-      <article class="kpi-card" style="--kpi-color: #059669; --kpi-bg: #ECFDF5;">
+      <article class="kpi-card" style="--kpi-color: #059669; --kpi-bg: #ecfdf5;">
         <div class="kpi-top">
           <span class="kpi-label">Treinados (Frequência)</span>
           <span class="kpi-icon-box" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-              <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </span>
         </div>
         <div class="kpi-value-row">
@@ -1631,16 +1218,11 @@
         <div class="kpi-foot">Presença confirmada na frequência</div>
       </article>
 
-      <article class="kpi-card" style="--kpi-color: #D97706; --kpi-bg: #FFFBEB;">
+      <article class="kpi-card" style="--kpi-color: #d97706; --kpi-bg: #fffbeb;">
         <div class="kpi-top">
           <span class="kpi-label">Agendados (Forms)</span>
           <span class="kpi-icon-box" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </span>
         </div>
         <div class="kpi-value-row">
@@ -1651,14 +1233,11 @@
         <div class="kpi-foot">Agendamento ativo aguardando treinamento</div>
       </article>
 
-      <article class="kpi-card" style="--kpi-color: #64748B; --kpi-bg: #F1F5F9;">
+      <article class="kpi-card" style="--kpi-color: #64748b; --kpi-bg: #f1f5f9;">
         <div class="kpi-top">
           <span class="kpi-label">Pendentes</span>
           <span class="kpi-icon-box" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </span>
         </div>
         <div class="kpi-value-row">
@@ -1670,12 +1249,12 @@
       </article>
     </section>
 
-    <!-- FILTROS EM CASCATA (7 CONTROLES + CHIPS ATIVOS) -->
+    <!-- FILTROS EM CASCATA -->
     <section class="card" aria-label="Filtros em Cascata">
       <div class="card-header" style="margin-bottom: 12px;">
         <div>
           <h2 class="card-title">Filtros em Cascata</h2>
-          <p class="card-subtitle">Refine por localização, status, dia de agendamento, dia de treinamento ou busca textual</p>
+          <p class="card-subtitle">Refine por UF, Filial, Unidade, Status, Agendados por Dia, Treinamento por Dia ou busca</p>
         </div>
         <button id="btnLimparFiltros" type="button" class="btn btn-outline">Limpar Filtros</button>
       </div>
@@ -1683,25 +1262,16 @@
       <div class="filters-grid">
         <div class="field-group">
           <label for="fUF">UF</label>
-          <select id="fUF" class="control">
-            <option value="">Todas as UFs</option>
-          </select>
+          <select id="fUF" class="control"><option value="">Todas as UFs</option></select>
         </div>
-
         <div class="field-group">
           <label for="fFilial">Filial</label>
-          <select id="fFilial" class="control">
-            <option value="">Todas as Filiais</option>
-          </select>
+          <select id="fFilial" class="control"><option value="">Todas as Filiais</option></select>
         </div>
-
         <div class="field-group">
           <label for="fUnidade">Unidade</label>
-          <select id="fUnidade" class="control">
-            <option value="">Todas as Unidades</option>
-          </select>
+          <select id="fUnidade" class="control"><option value="">Todas as Unidades</option></select>
         </div>
-
         <div class="field-group">
           <label for="fStatus">Status</label>
           <select id="fStatus" class="control">
@@ -1711,34 +1281,25 @@
             <option value="PENDENTE">Pendente</option>
           </select>
         </div>
-
         <div class="field-group">
           <label for="fDiaAgendamento"><span class="label-dot" style="background: var(--amber);"></span>Agendados por Dia</label>
-          <select id="fDiaAgendamento" class="control">
-            <option value="">Todos os dias</option>
-          </select>
+          <select id="fDiaAgendamento" class="control"><option value="">Todos os dias</option></select>
         </div>
-
         <div class="field-group">
           <label for="fDiaTreinamento"><span class="label-dot" style="background: var(--emerald);"></span>Treinamento por Dia</label>
-          <select id="fDiaTreinamento" class="control">
-            <option value="">Todos os dias</option>
-          </select>
+          <select id="fDiaTreinamento" class="control"><option value="">Todos os dias</option></select>
         </div>
-
         <div class="field-group span-2">
           <label for="fBusca">Buscar (Nome, Unidade ou CRM)</label>
           <input id="fBusca" type="text" class="control" placeholder="Digite nome do médico, unidade ou CRM..." />
         </div>
       </div>
 
-      <!-- CHIPS DE FILTROS ATIVOS -->
       <div id="activeChipsBar" class="active-chips-bar hidden"></div>
     </section>
 
     <!-- VISUALIZAÇÕES — LINHA 1 (3 CARDS) -->
     <section class="charts-grid" aria-label="Visualizações Executivas">
-      <!-- 1. Resumo Geral de Conclusão -->
       <article class="card chart-card">
         <div class="card-header">
           <div>
@@ -1749,7 +1310,6 @@
         <div id="chartDonut" class="donut-wrap"></div>
       </article>
 
-      <!-- 2. Adesão por Estado (UF) -->
       <article class="card chart-card">
         <div class="card-header">
           <div>
@@ -1759,13 +1319,12 @@
           <div class="legend-inline">
             <span class="legend-item"><span class="swatch" style="background: var(--emerald);"></span>Treinados</span>
             <span class="legend-item"><span class="swatch" style="background: var(--amber);"></span>Agendados</span>
-            <span class="legend-item"><span class="swatch" style="background: #94A3B8;"></span>Pendentes</span>
+            <span class="legend-item"><span class="swatch" style="background: #94a3b8;"></span>Pendentes</span>
           </div>
         </div>
         <div id="chartUF" class="bars-scroll"></div>
       </article>
 
-      <!-- 3. Top 10 Unidades por Volume -->
       <article class="card chart-card">
         <div class="card-header">
           <div>
@@ -1777,36 +1336,35 @@
       </article>
     </section>
 
-    <!-- VISUALIZAÇÕES — LINHA 2 (FULL-WIDTH: AGENDADOS E TREINADOS POR DIA) -->
+    <!-- VISUALIZAÇÕES — LINHA 2 (CARD 4 FULL-WIDTH) -->
     <section class="card" aria-label="Agendados e Treinados por Dia">
       <div class="card-header">
         <div>
           <h2 class="card-title">4. Agendados e Treinados por Dia</h2>
-          <p class="card-subtitle">Distribuição cronológica diária — clique nos botões de cada dia para filtrar a tabela e os indicadores</p>
+          <p class="card-subtitle">Clique em qualquer dia para filtrar a tabela e os KPIs</p>
         </div>
         <div class="daily-controls">
           <div class="legend-inline">
-            <span class="legend-item"><span class="swatch" style="background: var(--amber);"></span>Agendados no dia</span>
-            <span class="legend-item"><span class="swatch" style="background: var(--emerald);"></span>Treinados no dia</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--amber);"></span>Agendados</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--emerald);"></span>Treinados</span>
           </div>
-          <div id="dailyTabs" class="tab-group" role="tablist" aria-label="Modo de visualização diária">
-            <button type="button" class="tab-btn active" data-mode="all" role="tab" aria-selected="true">Todos os Dias</button>
-            <button type="button" class="tab-btn" data-mode="ag" role="tab" aria-selected="false">Só Agendamentos</button>
-            <button type="button" class="tab-btn" data-mode="tr" role="tab" aria-selected="false">Só Treinamentos</button>
+          <div id="dailyTabs" class="tab-group" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="all" role="tab" aria-selected="true">Ambos</button>
+            <button type="button" class="tab-btn" data-mode="ag" role="tab" aria-selected="false">Agendados</button>
+            <button type="button" class="tab-btn" data-mode="tr" role="tab" aria-selected="false">Treinados</button>
           </div>
         </div>
       </div>
       <div id="chartDaily" class="daily-list"></div>
     </section>
 
-    <!-- TABELA NOMINAL DE MÉDICOS ORTOPEDISTAS -->
+    <!-- TABELA NOMINAL -->
     <section class="table-card" aria-label="Relação Nominal de Médicos Ortopedistas">
       <div class="table-toolbar">
         <div>
           <h2 class="card-title">Relação Nominal de Médicos Ortopedistas</h2>
           <p id="tableCounter" class="card-subtitle">Mostrando 0 de 0 médicos</p>
         </div>
-
         <div class="table-tools-right">
           <label for="pageSizeSelect" style="font-size: 0.77rem; font-weight: 700; color: var(--text-muted);">Exibir:</label>
           <select id="pageSizeSelect" class="control" style="width: auto; min-height: 36px; padding: 6px 10px;">
@@ -1822,14 +1380,14 @@
         <table>
           <thead>
             <tr>
-              <th data-col="profissional">Profissional <span class="sort-indicator" id="si_profissional">↕</span></th>
               <th data-col="uf">UF <span class="sort-indicator" id="si_uf">↕</span></th>
               <th data-col="filial">Filial <span class="sort-indicator" id="si_filial">↕</span></th>
               <th data-col="unidade">Unidade <span class="sort-indicator" id="si_unidade">↕</span></th>
+              <th data-col="profissional">Profissional <span class="sort-indicator" id="si_profissional">↕</span></th>
               <th data-col="crm">CRM <span class="sort-indicator" id="si_crm">↕</span></th>
               <th data-col="status">Status <span class="sort-indicator" id="si_status">↕</span></th>
-              <th data-col="diaAgendamento">Dia Agendamento <span class="sort-indicator" id="si_diaAgendamento">↕</span></th>
-              <th data-col="diaTreinamento">Dia Treinamento <span class="sort-indicator" id="si_diaTreinamento">↕</span></th>
+              <th data-col="diaAgendamento">Data Agendamento <span class="sort-indicator" id="si_diaAgendamento">↕</span></th>
+              <th data-col="diaTreinamento">Data Treinamento <span class="sort-indicator" id="si_diaTreinamento">↕</span></th>
             </tr>
           </thead>
           <tbody id="tableBody">
@@ -1850,7 +1408,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- ==================== FOOTER ==================== -->
@@ -1861,26 +1418,66 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL: REGISTROS SEM CORRESPONDÊNCIA ==================== -->
-  <div id="modalUnmatched" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalUnmatchedTitle">
+  <!-- ==================== MODAL: APROXIMAÇÕES AUTOMÁTICAS ==================== -->
+  <div id="modalApprox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalApproxTitle">
     <div class="modal-box">
-      <div class="modal-header amber">
-        <h3 id="modalUnmatchedTitle">Registros do Forms sem correspondência exata na base</h3>
-        <button id="btnCloseUnmatchedTop" type="button" class="modal-close" aria-label="Fechar modal">×</button>
+      <div class="modal-header sky">
+        <h3 id="modalApproxTitle">Vínculos Identificados por Nome Aproximado</h3>
+        <button type="button" class="modal-close" data-close-modal="modalApprox" aria-label="Fechar">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.82rem; color: var(--text-secondary);">
-          Os profissionais abaixo estão registrados no Supabase (<span class="code-inline">agendamentos_infiltracao</span> ou <span class="code-inline">frequencia_infiltracao</span>), mas não tiveram correspondência exata ou inequívoca na tabela <span class="code-inline">base_ortopedistas_infiltracao</span>:
-        </p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <p style="font-size: 0.80rem; color: var(--text-sec);">Registros de Agendamento e Frequência cruzados automaticamente por nome parcial, iniciais, CRM/Unidade ou similaridade de grafia:</p>
+          <input id="approxSearch" type="text" class="control" style="max-width: 280px;" placeholder="Pesquisar nas aproximações..." />
+        </div>
         <div class="table-scroll" style="border: 1px solid var(--border); border-radius: var(--radius-sm); max-height: 430px;">
-          <table style="min-width: 720px;">
+          <table style="min-width: 780px;">
             <thead>
               <tr>
                 <th style="cursor: default;">Origem</th>
                 <th style="cursor: default;">Nome no Forms</th>
+                <th style="cursor: default;">Médico na Base</th>
+                <th style="cursor: default;">Regra / Similaridade</th>
+                <th style="cursor: default;">Unidade (Base)</th>
+                <th style="cursor: default;">Data</th>
+              </tr>
+            </thead>
+            <tbody id="approxTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="approxModalCount" style="font-size: 0.78rem; font-weight: 700; color: var(--text-sec);">0 vínculos</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button id="btnExportApprox" type="button" class="btn btn-navy">Exportar Aproximações (CSV)</button>
+          <button type="button" class="btn btn-outline" data-close-modal="modalApprox">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DIVERGÊNCIAS ==================== -->
+  <div id="modalUnmatched" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalUnmatchedTitle">
+    <div class="modal-box">
+      <div class="modal-header amber">
+        <h3 id="modalUnmatchedTitle">Registros do Forms sem Correspondência na Base</h3>
+        <button type="button" class="modal-close" data-close-modal="modalUnmatched" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <p style="font-size: 0.80rem; color: var(--text-sec);">Registros de Agendamento ou Frequência que não puderam ser vinculados com segurança à base oficial:</p>
+          <input id="unmatchedSearch" type="text" class="control" style="max-width: 280px;" placeholder="Pesquisar nas divergências..." />
+        </div>
+        <div class="table-scroll" style="border: 1px solid var(--border); border-radius: var(--radius-sm); max-height: 430px;">
+          <table style="min-width: 780px;">
+            <thead>
+              <tr>
+                <th style="cursor: default;">Origem</th>
+                <th style="cursor: default;">Nome (Forms)</th>
                 <th style="cursor: default;">Clínica / Unidade</th>
                 <th style="cursor: default;">CRM</th>
-                <th style="cursor: default;">Data / Dia Extraído</th>
+                <th style="cursor: default;">Data</th>
+                <th style="cursor: default;">Motivo</th>
               </tr>
             </thead>
             <tbody id="unmatchedTableBody"></tbody>
@@ -1888,39 +1485,31 @@
         </div>
       </div>
       <div class="modal-footer">
-        <span id="unmatchedModalCount" style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">0 registros</span>
+        <span id="unmatchedModalCount" style="font-size: 0.78rem; font-weight: 700; color: var(--text-sec);">0 registros</span>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button id="btnExportUnmatched" type="button" class="btn btn-navy">Exportar Divergências (CSV)</button>
-          <button id="btnCloseUnmatchedBot" type="button" class="btn btn-outline">Fechar</button>
+          <button type="button" class="btn btn-outline" data-close-modal="modalUnmatched">Fechar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: DIAGNÓSTICO DE CONEXÃO SUPABASE ==================== -->
+  <!-- ==================== MODAL: DIAGNÓSTICO DE CONEXÃO ==================== -->
   <div id="modalError" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalErrorTitle">
     <div class="modal-box compact">
       <div class="modal-header red">
         <h3 id="modalErrorTitle">Diagnóstico de Conexão com o Supabase</h3>
-        <button id="btnCloseErrorTop" type="button" class="modal-close" aria-label="Fechar modal">×</button>
+        <button type="button" class="modal-close" data-close-modal="modalError" aria-label="Fechar">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.82rem; color: var(--text-secondary);">
-          Não foi possível completar a consulta à API REST do Supabase. Verifique a conectividade de rede, o proxy corporativo ou as políticas RLS das três tabelas:
-        </p>
+        <p style="font-size: 0.80rem; color: var(--text-sec);">Detalhes técnicos do último evento de conexão ou execução:</p>
         <pre id="errorDetailsContent" class="error-pre">Nenhum erro registrado.</pre>
-        <div style="font-size: 0.78rem; color: var(--text-secondary);">
-          <strong>Teste rápido no navegador:</strong>
-          <div style="margin-top: 4px;">
-            <a id="diagEndpointLink" class="diag-link" href="#" target="_blank" rel="noopener noreferrer">Abrir endpoint de teste</a>
-          </div>
-        </div>
       </div>
       <div class="modal-footer">
-        <span id="errorTimestamp" style="font-size: 0.76rem; color: var(--text-muted);">—</span>
+        <span id="errorTimestamp" style="font-size: 0.75rem; color: var(--text-muted);">Status: OK</span>
         <div style="display: flex; gap: 8px;">
           <button id="btnRetrySync" type="button" class="btn btn-primary">Tentar Novamente</button>
-          <button id="btnCloseErrorBot" type="button" class="btn btn-outline">Fechar</button>
+          <button type="button" class="btn btn-outline" data-close-modal="modalError">Fechar</button>
         </div>
       </div>
     </div>
@@ -1929,296 +1518,295 @@
   <!-- ==================== TOASTS ==================== -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <!-- ==================== JAVASCRIPT (VANILLA ES6 — ZERO DEPENDÊNCIAS) ==================== -->
+  <!-- ==================== JAVASCRIPT VANILLA ES6 (ZERO CDN) ==================== -->
   <script>
-    'use strict';
+    "use strict";
 
     // =========================================================================
     // 1. CONFIGURAÇÃO SUPABASE & CONSTANTES
     // =========================================================================
-    const SUPABASE_URL = 'https://mlvdgmvmuzbcughekpiz.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_04TgybpwC683g-FRmfFLBg_2qwAVVzl';
+    const SUPABASE_URL = "https://mlvdgmvmuzbcughekpiz.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_04TgybpwC683g-FRmfFLBg_2qwAVVzl";
 
-    const QUERY_BASE = 'base_ortopedistas_infiltracao?select=id,chave_unica,profissional,profissional_normalizado,uf,filial,unidade,crm&order=uf.asc,profissional.asc';
-    const QUERY_AGENDAMENTOS = 'agendamentos_infiltracao?select=id,profissional,profissional_normalizado,data_agendamento,unidade,crm,especialidade';
-    const QUERY_FREQUENCIA = 'frequencia_infiltracao?select=id,profissional,profissional_normalizado,data_realizacao,unidade,crm';
+    const QUERY_BASE = "base_ortopedistas_infiltracao?select=id,chave_unica,profissional,profissional_normalizado,uf,filial,unidade,crm&order=uf.asc,profissional.asc";
+    const QUERY_AGENDAMENTOS = "agendamentos_infiltracao?select=id,profissional,profissional_normalizado,data_agendamento,unidade,crm,especialidade";
+    const QUERY_FREQUENCIA = "frequencia_infiltracao?select=id,profissional,profissional_normalizado,data_realizacao,unidade,crm";
 
     const PAGE_LIMIT = 1000;
     const REQUEST_TIMEOUT_MS = 15000;
     const AUTO_SYNC_SECONDS = 60;
     const DEFAULT_YEAR = 2026;
 
-    const PREPOSITIONS_PT = new Set(['DA', 'DE', 'DO', 'DAS', 'DOS', 'E']);
-    const WEEKDAYS_PT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const PREPOSITIONS_PT = new Set(["DA", "DE", "DO", "DAS", "DOS", "E"]);
+    const GENERIC_UNIT_WORDS = new Set(["CLINICA", "CENTRO", "MEDICO", "UNIDADE", "HOSPITAL", "PA", "NDI", "SAO", "SANTA"]);
+    const WEEKDAYS_PT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
     // =========================================================================
-    // 2. ESTADO CENTRAL DA APLICAÇÃO
+    // 2. ESTADO CENTRAL
     // =========================================================================
     const state = {
       doctors: [],
       filtered: [],
-      unmatched: [],
-      dailyMode: 'all', // 'all' | 'ag' | 'tr'
+      aproximacoes: [],
+      divergencias: [],
+      dailyMode: "all",
       hasFetchedOnce: false,
       isSyncing: false,
       countdown: AUTO_SYNC_SECONDS,
-      sortCol: 'profissional',
+      sortCol: "profissional",
       sortDir: 1,
       page: 1,
       pageSize: 25,
       lastError: null,
-      lastErrorTime: null,
-      rawCounts: { base: 0, agendamentos: 0, frequencia: 0 }
+      lastErrorTime: null
     };
 
     // =========================================================================
-    // 3. UTILITÁRIOS DE SEGURANÇA, NORMALIZAÇÃO E EXTRAÇÃO DE DATA/DIA
+    // 3. PROTEÇÃO GLOBAL DE ERROS
     // =========================================================================
-
-    /** Escapa caracteres especiais HTML para renderização segura */
-    function escapeHtml(value) {
-      return String(value === null || value === undefined ? '' : value)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function registerError(source, err) {
+      const msg = err && err.message ? err.message : String(err || "Erro desconhecido");
+      state.lastError = `[${source}] ${msg}`;
+      state.lastErrorTime = new Date().toLocaleString("pt-BR");
+      setStatusBadge("error", "Erro na conexão — Ver diagnóstico");
     }
 
-    /**
-     * Normalização primária de nomes:
-     * trim -> maiúsculas -> NFD sem acentos -> remove prefixos médicos/acadêmicos
-     * (DR., DR, DRA., DRA, PROF., PROF, DOUTOR, DOUTORA) -> remove pontuação -> colapsa espaços.
-     */
-    function normalizarNome(texto) {
-      if (texto === null || texto === undefined) return '';
+    window.onerror = function (message, _source, lineno) {
+      registerError("JS", `${message} (linha ${lineno || "?"})`);
+      return false;
+    };
+
+    window.onunhandledrejection = function (event) {
+      registerError("Promise", event && event.reason ? event.reason : "Rejeição não tratada");
+    };
+
+    // =========================================================================
+    // 4. UTILITÁRIOS DE TEXTO, NORMALIZAÇÃO, LEVENSHTEIN E DATAS
+    // =========================================================================
+    function escapeHtml(val) {
+      return String(val === null || val === undefined ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizarTexto(texto) {
+      if (texto === null || texto === undefined) return "";
       let s = String(texto)
         .trim()
         .toUpperCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-
-      // Remove prefixos comuns repetidos no início do nome
-      s = s.replace(/^(?:(?:DR|DRA|PROF|DOUTOR|DOUTORA)\.?\s+)+/g, '');
-      // Substitui pontuação e caracteres especiais por espaço
-      s = s.replace(/[^A-Z0-9\s]/g, ' ');
-      return s.replace(/\s+/g, ' ').trim();
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      s = s.replace(/^(?:(?:DR|DRA|PROF|PROFA|MEDICO|MEDICA)\.?\s+)+/g, "");
+      s = s.replace(/[^A-Z0-9\s]/g, " ");
+      return s.replace(/\s+/g, " ").trim();
     }
 
-    /**
-     * Chave secundária de fallback sem preposições portuguesas (DA, DE, DO, DAS, DOS, E).
-     * Utilizada apenas quando aponta para um único profissional inequívoco na base.
-     */
-    function normalizarSemPreposicoes(nomeNormalizado) {
-      if (!nomeNormalizado) return '';
-      return nomeNormalizado
-        .split(' ')
-        .filter(tok => tok && !PREPOSITIONS_PT.has(tok))
-        .join(' ');
+    function tokensSemPrep(texto) {
+      const n = normalizarTexto(texto);
+      if (!n) return [];
+      return n.split(" ").filter(t => t && !PREPOSITIONS_PT.has(t));
     }
 
-    /** Valida se dia/mês/ano formam um dia calendário plausível */
-    function isValidCalendarDate(day, month, year) {
-      if (month < 1 || month > 12 || day < 1 || day > 31 || year < 2000 || year > 2100) {
-        return false;
+    function semEspaco(texto) {
+      return tokensSemPrep(texto).join("");
+    }
+
+    function extrairDigitosCRM(crm) {
+      if (!crm) return "";
+      return String(crm).replace(/\D/g, "");
+    }
+
+    function levenshtein(a, b) {
+      const s1 = String(a || "");
+      const s2 = String(b || "");
+      const m = s1.length;
+      const n = s2.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      let prev = new Array(n + 1);
+      let curr = new Array(n + 1);
+      for (let j = 0; j <= n; j++) prev[j] = j;
+      for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        const c1 = s1.charCodeAt(i - 1);
+        for (let j = 1; j <= n; j++) {
+          const cost = c1 === s2.charCodeAt(j - 1) ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        }
+        const tmp = prev; prev = curr; curr = tmp;
       }
-      const d = new Date(year, month - 1, day);
-      return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day;
+      return prev[n];
     }
 
-    /**
-     * Extrai o dia calendário no formato "DD/MM/YYYY" de qualquer string de Forms/Excel:
-     * - ISO: "2026-12-03 14:32:10", "2026-12-03T14:32:10Z", "2026-12-03" -> "03/12/2026"
-     * - BR completo ou ano 2 dígitos em qualquer posição:
-     *   "04/12/2026 - 19h às 20h", "Quinta-feira, 04/12/2026", "04/12/26", "4/12/2026" -> "04/12/2026"
-     * - Parcial DD/MM sem ano: "04/12 - 19h", "Dia 04/12" -> "04/12/2026"
-     * - Fallback: texto em maiúsculas limpo caso não haja padrão de data reconhecível.
-     */
+    function tokenMatch(t1, t2, allowInitial) {
+      if (!t1 || !t2) return false;
+      if (t1 === t2) return true;
+      if (allowInitial) {
+        if (t1.length === 1 && t2.startsWith(t1)) return true;
+        if (t2.length === 1 && t1.startsWith(t2)) return true;
+      }
+      const maxLen = Math.max(t1.length, t2.length);
+      if (maxLen >= 4) {
+        const d = levenshtein(t1, t2);
+        if (d <= 1) return true;
+        if (maxLen >= 8 && d <= 2) return true;
+      }
+      return false;
+    }
+
+    function isTokenSubset(shorter, longer) {
+      if (!shorter || !longer || shorter.length < 2 || shorter.length > longer.length) return false;
+      if (!tokenMatch(shorter[0], longer[0], false)) return false;
+
+      const used = new Set([0]);
+      for (let i = 1; i < shorter.length; i++) {
+        let found = -1;
+        for (let j = 1; j < longer.length; j++) {
+          if (used.has(j)) continue;
+          if (tokenMatch(shorter[i], longer[j], true)) {
+            found = j;
+            break;
+          }
+        }
+        if (found === -1) return false;
+        used.add(found);
+      }
+      return true;
+    }
+
+    function isValidCalendarDate(d, m, y) {
+      if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2000 || y > 2100) return false;
+      const dt = new Date(y, m - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+    }
+
     function extrairDia(valor) {
-      if (valor === null || valor === undefined) return '';
+      if (valor === null || valor === undefined) return "";
       const raw = String(valor).trim();
-      if (!raw) return '';
+      if (!raw) return "";
 
-      // 1) Formato ISO YYYY-MM-DD (com ou sem horário)
-      const isoMatch = raw.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
-      if (isoMatch) {
-        const y = parseInt(isoMatch[1], 10);
-        const m = parseInt(isoMatch[2], 10);
-        const d = parseInt(isoMatch[3], 10);
+      const iso = raw.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+      if (iso) {
+        const y = parseInt(iso[1], 10), m = parseInt(iso[2], 10), d = parseInt(iso[3], 10);
         if (isValidCalendarDate(d, m, y)) {
-          return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+          return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
         }
       }
 
-      // 2) Formato brasileiro DD/MM/YYYY ou DD/MM/YY em qualquer ponto da string
-      const brFullMatch = raw.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})(?=[^\d]|$)/);
-      if (brFullMatch) {
-        const d = parseInt(brFullMatch[1], 10);
-        const m = parseInt(brFullMatch[2], 10);
-        let y = parseInt(brFullMatch[3], 10);
-        if (brFullMatch[3].length === 2) {
-          y = 2000 + y;
-        }
+      const brFull = raw.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})(?=[^\d]|$)/);
+      if (brFull) {
+        const d = parseInt(brFull[1], 10), m = parseInt(brFull[2], 10);
+        const y = brFull[3].length === 2 ? 2000 + parseInt(brFull[3], 10) : parseInt(brFull[3], 10);
         if (isValidCalendarDate(d, m, y)) {
-          return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+          return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
         }
       }
 
-      // 3) Formato parcial DD/MM sem ano (assume ano padrão 2026)
-      const brShortMatch = raw.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?!\/\d)(?=[^\d]|$)/);
-      if (brShortMatch) {
-        const d = parseInt(brShortMatch[1], 10);
-        const m = parseInt(brShortMatch[2], 10);
+      const brShort = raw.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?!\/\d)(?=[^\d]|$)/);
+      if (brShort) {
+        const d = parseInt(brShort[1], 10), m = parseInt(brShort[2], 10);
         if (isValidCalendarDate(d, m, DEFAULT_YEAR)) {
-          return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${DEFAULT_YEAR}`;
+          return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${DEFAULT_YEAR}`;
         }
       }
 
-      // 4) Fallback: texto limpo em maiúsculas para não perder nenhuma opção
-      return raw.replace(/\s+/g, ' ').toUpperCase();
+      return "";
     }
 
-    /**
-     * Gera chave cronológica YYYY-MM-DD para ordenar dias corretamente.
-     * Textos sem padrão DD/MM/YYYY ficam após as datas válidas, em ordem alfabética.
-     */
     function chaveOrdenacaoDia(diaStr) {
-      if (!diaStr) return '9999-99-99';
-      const match = String(diaStr).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-      if (match) {
-        return `${match[3]}-${match[2]}-${match[1]}`;
-      }
-      return '9998-' + String(diaStr).toUpperCase();
+      const m = String(diaStr || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : "9999-99-99";
     }
 
-    /** Retorna a abreviação do dia da semana em português (Seg, Ter, Qua...) para datas DD/MM/YYYY */
     function obterDiaSemana(diaStr) {
-      const match = String(diaStr || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-      if (!match) return '';
-      const d = new Date(parseInt(match[3], 10), parseInt(match[2], 10) - 1, parseInt(match[1], 10));
-      return WEEKDAYS_PT[d.getDay()] || '';
+      const m = String(diaStr || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return "";
+      const dt = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+      return WEEKDAYS_PT[dt.getDay()] || "";
     }
 
-    /** Formata percentual no padrão brasileiro */
-    function formatPct(value) {
-      return Number(value || 0).toFixed(1).replace('.', ',') + '%';
+    function formatPct(val) {
+      return Number(val || 0).toFixed(1).replace(".", ",") + "%";
     }
 
-    /** Pluralização rápida de médicos */
     function pluralMedico(n) {
-      return n === 1 ? '1 médico' : `${n.toLocaleString('pt-BR')} médicos`;
+      return n === 1 ? "1 médico" : `${n.toLocaleString("pt-BR")} médicos`;
     }
 
-    /** Exibe notificação toast não bloqueante */
     function showToast(message, type) {
       try {
-        const stack = document.getElementById('toastStack');
+        const stack = document.getElementById("toastStack");
         if (!stack) return;
-        const el = document.createElement('div');
-        el.className = 'toast ' + (type || '');
+        const el = document.createElement("div");
+        el.className = "toast " + (type || "");
         el.textContent = message;
         stack.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          setTimeout(() => {
-            if (el.parentNode) el.parentNode.removeChild(el);
-          }, 260);
-        }, 4200);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
       } catch (_) {}
     }
 
     // =========================================================================
-    // 4. CLIENTE SUPABASE REST COM PAGINAÇÃO AUTOMÁTICA E TIMEOUT DE 15s
+    // 5. CLIENTE SUPABASE REST (APENAS apikey PARA sb_publishable_ + PAGINAÇÃO)
     // =========================================================================
-
-    /**
-     * Busca todas as linhas de uma tabela paginando automaticamente com
-     * limit=1000&offset=0, 1000, 2000... até retornar menos de 1000 linhas.
-     * IMPORTANTE: Para chaves sb_publishable_, envia APENAS apikey e Accept (sem Authorization).
-     */
-    async function fetchAllRows(tableQuery) {
-      const tableName = tableQuery.split('?')[0];
-      const separator = tableQuery.includes('?') ? '&' : '?';
-
-      const headers = {
-        'apikey': SUPABASE_ANON_KEY,
-        'Accept': 'application/json'
-      };
-      // Garante que nunca envia Authorization: Bearer para chaves sb_publishable_
-      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
-        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+    function buildHeaders() {
+      const h = { "apikey": SUPABASE_KEY };
+      if (SUPABASE_KEY.startsWith("eyJ")) {
+        h["Authorization"] = `Bearer ${SUPABASE_KEY}`;
       }
+      return h;
+    }
 
-      const allRows = [];
+    async function fetchAllRows(tableQuery) {
+      const tableName = tableQuery.split("?")[0];
+      const sep = tableQuery.includes("?") ? "&" : "?";
+      const headers = buildHeaders();
+      const all = [];
       let offset = 0;
 
       while (offset < 100000) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => {
-          try { controller.abort(); } catch (_) {}
-        }, REQUEST_TIMEOUT_MS);
-
+        const timer = setTimeout(() => { try { controller.abort(); } catch (_) {} }, REQUEST_TIMEOUT_MS);
         try {
-          const url = `${SUPABASE_URL}/rest/v1/${tableQuery}${separator}limit=${PAGE_LIMIT}&offset=${offset}`;
-          const response = await fetch(url, {
-            method: 'GET',
-            headers: headers,
-            signal: controller.signal
-          });
-
-          if (!response.ok) {
-            let bodyText = '';
-            try { bodyText = await response.text(); } catch (_) {}
-            throw new Error(`HTTP ${response.status} (${response.statusText || 'Erro'}) na tabela "${tableName}"${bodyText ? ': ' + bodyText.slice(0, 240) : ''}`);
+          const url = `${SUPABASE_URL}/rest/v1/${tableQuery}${sep}limit=${PAGE_LIMIT}&offset=${offset}`;
+          const res = await fetch(url, { method: "GET", headers, signal: controller.signal });
+          if (!res.ok) {
+            let txt = "";
+            try { txt = await res.text(); } catch (_) {}
+            throw new Error(`HTTP ${res.status} na tabela "${tableName}"${txt ? ": " + txt.slice(0, 240) : ""}`);
           }
-
-          const chunk = await response.json();
-          if (!Array.isArray(chunk)) {
-            throw new Error(`Resposta inesperada (não é array) na tabela "${tableName}".`);
-          }
-
-          for (let i = 0; i < chunk.length; i++) {
-            allRows.push(chunk[i]);
-          }
-
-          if (chunk.length < PAGE_LIMIT) {
-            break;
-          }
+          const chunk = await res.json();
+          if (!Array.isArray(chunk)) throw new Error(`Resposta inválida da tabela "${tableName}".`);
+          for (let i = 0; i < chunk.length; i++) all.push(chunk[i]);
+          if (chunk.length < PAGE_LIMIT) break;
           offset += PAGE_LIMIT;
         } finally {
-          clearTimeout(timeoutId);
+          clearTimeout(timer);
         }
       }
-
-      return allRows;
+      return all;
     }
 
-    /** Atualiza o badge de status no cabeçalho */
-    function setStatusBadge(mode, text, showDiag) {
-      const pill = document.getElementById('statusPill');
-      const label = document.getElementById('statusText');
-      const btnDiag = document.getElementById('btnErrorDetails');
+    function setStatusBadge(mode, text) {
+      const pill = document.getElementById("statusPill");
+      const label = document.getElementById("statusText");
       if (!pill || !label) return;
-
-      pill.className = 'status-pill ' + mode;
+      pill.className = "status-pill " + mode;
       label.textContent = text;
-      if (btnDiag) {
-        btnDiag.classList.toggle('hidden', !showDiag);
-      }
     }
 
-    /** Executa a sincronização paralela das 3 tabelas do Supabase */
     async function syncSupabase(isManual) {
       if (state.isSyncing) return;
       state.isSyncing = true;
-
-      const btnRefresh = document.getElementById('btnRefresh');
-      if (btnRefresh) btnRefresh.disabled = true;
-      setStatusBadge('syncing', 'Sincronizando Supabase...', false);
+      const btn = document.getElementById("btnRefresh");
+      if (btn) btn.disabled = true;
+      setStatusBadge("syncing", "Sincronizando Supabase...");
       updateCountdownDisplay();
 
       try {
-        const [baseRows, agendamentoRows, frequenciaRows] = await Promise.all([
+        const [baseRows, agRows, freqRows] = await Promise.all([
           fetchAllRows(QUERY_BASE),
           fetchAllRows(QUERY_AGENDAMENTOS),
           fetchAllRows(QUERY_FREQUENCIA)
@@ -2227,210 +1815,360 @@
         state.hasFetchedOnce = true;
         state.lastError = null;
         state.lastErrorTime = null;
-        state.rawCounts = {
-          base: baseRows.length,
-          agendamentos: agendamentoRows.length,
-          frequencia: frequenciaRows.length
-        };
 
-        mergeDataAndRefreshUI(baseRows, agendamentoRows, frequenciaRows);
+        mergeAllTables(baseRows, agRows, freqRows);
 
-        const hora = new Date().toLocaleTimeString('pt-BR', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-        setStatusBadge('connected', `Conectado ao Supabase • Atualizado às ${hora}`, false);
-
-        const footerSync = document.getElementById('footerSyncInfo');
-        if (footerSync) {
-          footerSync.textContent = `Base: ${baseRows.length} • Agendamentos: ${agendamentoRows.length} • Frequência: ${frequenciaRows.length} • Atualizado às ${hora}`;
-        }
+        const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        setStatusBadge("connected", `Conectado ao Supabase • Atualizado às ${hora}`);
+        document.getElementById("footerSyncInfo").textContent =
+          `Base: ${baseRows.length} • Agendamentos: ${agRows.length} • Frequência: ${freqRows.length} • Atualizado às ${hora}`;
 
         if (isManual) {
-          showToast(`Sincronizado: ${baseRows.length} médicos, ${agendamentoRows.length} agendamentos e ${frequenciaRows.length} frequências.`, 'success');
+          showToast(`Sincronizado: ${baseRows.length} médicos, ${agRows.length} agendamentos e ${freqRows.length} frequências.`, "success");
         }
       } catch (err) {
-        const isAbort = err && (err.name === 'AbortError' || String(err.message || '').toLowerCase().includes('abort'));
-        const msg = isAbort
-          ? 'Tempo limite de 15s excedido ao consultar o Supabase.'
-          : (err && err.message ? err.message : 'Erro de rede desconhecido ao consultar o Supabase.');
-
+        const isAbort = err && (err.name === "AbortError" || String(err.message || "").toLowerCase().includes("abort"));
+        const msg = isAbort ? "Tempo limite de 15s excedido ao consultar o Supabase." : (err && err.message ? err.message : "Erro de rede ao consultar o Supabase.");
         state.lastError = msg;
-        state.lastErrorTime = new Date().toLocaleString('pt-BR');
-        setStatusBadge('error', isAbort ? 'Timeout ao conectar (15s)' : 'Erro ao conectar ao Supabase', true);
-
-        if (!state.hasFetchedOnce) {
-          renderAllSafe();
-        }
-        if (isManual) {
-          showToast(msg, 'error');
-        }
+        state.lastErrorTime = new Date().toLocaleString("pt-BR");
+        setStatusBadge("error", isAbort ? "Timeout (15s) — Ver diagnóstico" : "Erro Supabase — Ver diagnóstico");
+        if (!state.hasFetchedOnce) renderAllSafe();
+        if (isManual) showToast(msg, "error");
       } finally {
         state.isSyncing = false;
         state.countdown = AUTO_SYNC_SECONDS;
-        if (btnRefresh) btnRefresh.disabled = false;
+        if (btn) btn.disabled = false;
         updateCountdownDisplay();
       }
     }
 
     // =========================================================================
-    // 5. CRUZAMENTO INTELIGENTE & REGRA DE PRECEDÊNCIA DE STATUS
-    //    PENDENTE -> AGENDADO (agendamentos_infiltracao) -> TREINADO (frequencia_infiltracao)
+    // 6. MOTOR DE CRUZAMENTO INTELIGENTE EM 4 NÍVEIS (AGENDAMENTO E FREQUÊNCIA)
     // =========================================================================
-
-    function mergeDataAndRefreshUI(baseRows, agendamentoRows, frequenciaRows) {
-      // 1) Normaliza e monta a base oficial de ortopedistas
+    function mergeAllTables(baseRows, agRows, freqRows) {
       const doctors = (baseRows || []).map((row, idx) => {
-        const prof = String(row.profissional || '').trim().toUpperCase();
-        const normKey = normalizarNome(row.profissional_normalizado || prof);
-        const noPrepKey = normalizarSemPreposicoes(normKey);
-
+        const prof = String(row.profissional || "").trim().toUpperCase();
+        const norm = normalizarTexto(row.profissional_normalizado || prof);
+        const toks = tokensSemPrep(norm);
         return {
           id: row.id !== undefined ? row.id : idx,
           chave_unica: String(row.chave_unica || idx),
-          profissional: prof || '—',
-          normKey: normKey,
-          noPrepKey: noPrepKey,
-          uf: String(row.uf || '—').trim().toUpperCase(),
-          filial: String(row.filial || '—').trim().toUpperCase(),
-          unidade: String(row.unidade || '—').trim().toUpperCase(),
-          crm: String(row.crm || '').trim().toUpperCase(),
-          status: 'PENDENTE',
-          dataAgendamentoRaw: '',
-          diaAgendamento: '',
-          dataTreinamentoRaw: '',
-          diaTreinamento: ''
+          profissional: prof || "—",
+          norm,
+          toks,
+          semEsp: toks.join(""),
+          uf: String(row.uf || "—").trim().toUpperCase(),
+          filial: String(row.filial || "—").trim().toUpperCase(),
+          unidade: String(row.unidade || "—").trim().toUpperCase(),
+          crm: String(row.crm || "").trim().toUpperCase(),
+          status: "PENDENTE",
+          dataAgendamentoRaw: "",
+          diaAgendamento: "",
+          dataTreinamentoRaw: "",
+          diaTreinamento: "",
+          agMatchTipo: "",
+          agMatchRegra: "",
+          agMatchNomeForms: "",
+          trMatchTipo: "",
+          trMatchRegra: "",
+          trMatchNomeForms: ""
         };
       });
 
-      // 2) Constrói índices primário (exato) e secundário (sem preposições, apenas se inequívoco)
-      const exactMap = new Map();
-      const noPrepGroups = new Map();
-
+      // Agrupa linhas da base por médico (semEspaco) para atualizar todos os vínculos do mesmo profissional
+      const clusterMap = new Map();
       doctors.forEach(doc => {
-        if (!doc.normKey) return;
-
-        if (!exactMap.has(doc.normKey)) {
-          exactMap.set(doc.normKey, []);
+        if (!doc.semEsp) return;
+        if (!clusterMap.has(doc.semEsp)) {
+          clusterMap.set(doc.semEsp, {
+            semEsp: doc.semEsp,
+            canonicalName: doc.profissional,
+            firstToken: doc.toks[0] || "",
+            toks: doc.toks,
+            noPrepStr: doc.toks.join(" "),
+            norms: new Set(),
+            crms: new Set(),
+            locTokens: new Set(),
+            unidadesList: [],
+            docs: []
+          });
         }
-        exactMap.get(doc.normKey).push(doc);
+        const cl = clusterMap.get(doc.semEsp);
+        cl.docs.push(doc);
+        if (doc.norm) cl.norms.add(doc.norm);
+        const crmDigits = extrairDigitosCRM(doc.crm);
+        if (crmDigits.length >= 3) cl.crms.add(crmDigits);
+        if (doc.unidade && doc.unidade !== "—" && !cl.unidadesList.includes(doc.unidade)) {
+          cl.unidadesList.push(doc.unidade);
+        }
+        [doc.unidade, doc.filial, doc.uf].forEach(loc => {
+          normalizarTexto(loc).split(" ").forEach(w => {
+            if (w.length >= 2 && !PREPOSITIONS_PT.has(w) && !GENERIC_UNIT_WORDS.has(w)) {
+              cl.locTokens.add(w);
+            }
+          });
+        });
+      });
 
-        if (doc.noPrepKey) {
-          if (!noPrepGroups.has(doc.noPrepKey)) {
-            noPrepGroups.set(doc.noPrepKey, { normKeys: new Set(), docs: [] });
+      const clusters = Array.from(clusterMap.values());
+      const exactNormIndex = new Map();
+      const exactNoPrepIndex = new Map();
+      const exactSemEspIndex = new Map();
+
+      clusters.forEach(cl => {
+        cl.norms.forEach(n => exactNormIndex.set(n, cl));
+        if (cl.noPrepStr) exactNoPrepIndex.set(cl.noPrepStr, cl);
+        exactSemEspIndex.set(cl.semEsp, cl);
+      });
+
+      function disambiguate(candidates, crmForms, unidadeForms) {
+        if (candidates.length <= 1) return null;
+
+        // 1) CRM (>= 3 dígitos)
+        const crmDigits = extrairDigitosCRM(crmForms);
+        if (crmDigits.length >= 3) {
+          const crmHits = candidates.filter(cl => cl.crms.has(crmDigits));
+          if (crmHits.length === 1) return { cluster: crmHits[0], via: "CRM" };
+        }
+
+        // 2) Sobreposição significativa de tokens de Unidade/Filial/UF
+        const fUnitToks = normalizarTexto(unidadeForms)
+          .split(" ")
+          .filter(w => w.length >= 2 && !PREPOSITIONS_PT.has(w) && !GENERIC_UNIT_WORDS.has(w));
+        if (fUnitToks.length > 0) {
+          const scored = candidates.map(cl => {
+            let score = 0;
+            fUnitToks.forEach(wt => {
+              if (cl.locTokens.has(wt)) score++;
+            });
+            return { cl, score };
+          }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+          if (scored.length === 1 || (scored.length > 1 && scored[0].score > scored[1].score)) {
+            return { cluster: scored[0].cl, via: "Unidade" };
           }
-          const grp = noPrepGroups.get(doc.noPrepKey);
-          grp.normKeys.add(doc.normKey);
-          grp.docs.push(doc);
         }
-      });
-
-      const unambiguousNoPrepMap = new Map();
-      noPrepGroups.forEach((grp, key) => {
-        if (grp.normKeys.size === 1) {
-          unambiguousNoPrepMap.set(key, grp.docs);
-        }
-      });
-
-      function localizarMedicosNaBase(rawNome, rawNormalizado) {
-        const k1 = normalizarNome(rawNormalizado || rawNome);
-        if (!k1) return null;
-
-        if (exactMap.has(k1)) return exactMap.get(k1);
-
-        const k2 = normalizarNome(rawNome);
-        if (k2 && k2 !== k1 && exactMap.has(k2)) return exactMap.get(k2);
-
-        const fb1 = normalizarSemPreposicoes(k1);
-        if (fb1 && unambiguousNoPrepMap.has(fb1)) return unambiguousNoPrepMap.get(fb1);
-
-        const fb2 = normalizarSemPreposicoes(k2);
-        if (fb2 && fb2 !== fb1 && unambiguousNoPrepMap.has(fb2)) return unambiguousNoPrepMap.get(fb2);
-
         return null;
       }
 
-      const unmatchedList = [];
-      const unmatchedDedup = new Set();
+      function matchFormsRecord(rawNome, rawNorm, crmForms, unidadeForms) {
+        const qNorm = normalizarTexto(rawNorm || rawNome);
+        const qAlt = normalizarTexto(rawNome);
+        const query = qNorm || qAlt;
+        if (!query) return { status: "NONE", motivo: "Não encontrado na base" };
 
-      // 3) Processa agendamentos_infiltracao -> status = 'AGENDADO'
-      (agendamentoRows || []).forEach(reg => {
-        const rawNome = String(reg.profissional || '').trim();
-        const keyNorm = normalizarNome(reg.profissional_normalizado || rawNome);
-        if (!keyNorm) return;
+        const fnp = tokensSemPrep(query);
+        const fNoPrep = fnp.join(" ");
+        const fSemEsp = fnp.join("");
 
-        const dataRaw = String(reg.data_agendamento || '').trim();
+        // TIER 1: Exato (normalizado, sem preposições ou sem espaços)
+        if (exactNormIndex.has(query)) {
+          return { status: "MATCH", cluster: exactNormIndex.get(query), tipo: "EXATO", regra: "Exato" };
+        }
+        if (qAlt && exactNormIndex.has(qAlt)) {
+          return { status: "MATCH", cluster: exactNormIndex.get(qAlt), tipo: "EXATO", regra: "Exato" };
+        }
+        if (fNoPrep && exactNoPrepIndex.has(fNoPrep)) {
+          return { status: "MATCH", cluster: exactNoPrepIndex.get(fNoPrep), tipo: "EXATO", regra: "Exato" };
+        }
+        if (fSemEsp && exactSemEspIndex.has(fSemEsp)) {
+          return { status: "MATCH", cluster: exactSemEspIndex.get(fSemEsp), tipo: "EXATO", regra: "Exato" };
+        }
+
+        if (fnp.length < 2) {
+          return { status: "NONE", motivo: "Não encontrado na base" };
+        }
+
+        // TIER 2: Nome Parcial / Subconjunto
+        const tier2Hits = clusters.filter(cl =>
+          cl.toks.length >= 2 && (isTokenSubset(fnp, cl.toks) || isTokenSubset(cl.toks, fnp))
+        );
+
+        if (tier2Hits.length === 1) {
+          return { status: "MATCH", cluster: tier2Hits[0], tipo: "APROXIMADO", regra: "Nome parcial" };
+        }
+        if (tier2Hits.length > 1) {
+          const dis = disambiguate(tier2Hits, crmForms, unidadeForms);
+          if (dis) {
+            return { status: "MATCH", cluster: dis.cluster, tipo: "APROXIMADO", regra: `Nome parcial + ${dis.via}` };
+          }
+          const cNames = tier2Hits.slice(0, 3).map(c => c.canonicalName).join(", ");
+          return { status: "AMBIGUOUS", motivo: `Ambíguo (${tier2Hits.length} candidatos: ${cNames})` };
+        }
+
+        // TIER 3: Similaridade de Grafia (pré-filtro pelo 1º token para alta performance em 900+ médicos)
+        const scored = [];
+        for (let i = 0; i < clusters.length; i++) {
+          const cl = clusters[i];
+          if (!cl.firstToken || !tokenMatch(fnp[0], cl.firstToken, false)) continue;
+
+          const maxWordLen = Math.max(fNoPrep.length, cl.noPrepStr.length);
+          const simWord = maxWordLen > 0 ? 1 - (levenshtein(fNoPrep, cl.noPrepStr) / maxWordLen) : 0;
+
+          const maxSpLen = Math.max(fSemEsp.length, cl.semEsp.length);
+          const simSp = maxSpLen > 0 ? 1 - (levenshtein(fSemEsp, cl.semEsp) / maxSpLen) : 0;
+
+          const bestSim = Math.max(simWord, simSp);
+
+          // Conta quantos tokens distintos casam
+          let matchedTokens = 0;
+          const used = new Set();
+          for (let a = 0; a < fnp.length; a++) {
+            for (let b = 0; b < cl.toks.length; b++) {
+              if (!used.has(b) && tokenMatch(fnp[a], cl.toks[b], a > 0)) {
+                used.add(b);
+                matchedTokens++;
+                break;
+              }
+            }
+          }
+
+          if (bestSim >= 0.82 || (bestSim >= 0.80 && matchedTokens >= 2)) {
+            scored.push({ cl, sim: bestSim });
+          }
+        }
+
+        if (scored.length > 0) {
+          scored.sort((a, b) => b.sim - a.sim);
+          const top = scored[0];
+          const second = scored[1];
+          const pct = Math.round(top.sim * 100);
+
+          if (!second || (top.sim - second.sim) >= 0.08) {
+            return { status: "MATCH", cluster: top.cl, tipo: "APROXIMADO", regra: `Grafia ${pct}%` };
+          }
+          const tied = scored.filter(s => (top.sim - s.sim) < 0.08).map(s => s.cl);
+          const dis = disambiguate(tied, crmForms, unidadeForms);
+          if (dis) {
+            return { status: "MATCH", cluster: dis.cluster, tipo: "APROXIMADO", regra: `Grafia ${pct}% + ${dis.via}` };
+          }
+          const cNames = tied.slice(0, 3).map(c => c.canonicalName).join(", ");
+          return { status: "AMBIGUOUS", motivo: `Ambíguo (${tied.length} candidatos: ${cNames})` };
+        }
+
+        // TIER 4: Sem correspondência
+        return { status: "NONE", motivo: "Não encontrado na base" };
+      }
+
+      const aproximacoes = [];
+      const approxDedup = new Set();
+      const divergencias = [];
+      const divDedup = new Set();
+
+      // Processa AGENDAMENTOS
+      (agRows || []).forEach(reg => {
+        const rawNome = String(reg.profissional || "").trim();
+        const keyNorm = normalizarTexto(reg.profissional_normalizado || rawNome);
+        if (!keyNorm || keyNorm === "ANONYMOUS") return;
+
+        const dataRaw = String(reg.data_agendamento || "").trim();
         const dia = extrairDia(dataRaw);
-        const crm = String(reg.crm || '').trim().toUpperCase();
-        const unidadeForms = String(reg.unidade || '').trim().toUpperCase();
+        const crm = String(reg.crm || "").trim().toUpperCase();
+        const uniForms = String(reg.unidade || "").trim().toUpperCase();
 
-        const matched = localizarMedicosNaBase(rawNome, reg.profissional_normalizado);
-        if (matched && matched.length > 0) {
-          matched.forEach(doc => {
+        const res = matchFormsRecord(rawNome, reg.profissional_normalizado, crm, uniForms);
+        if (res.status === "MATCH" && res.cluster) {
+          res.cluster.docs.forEach(doc => {
             if (dataRaw) doc.dataAgendamentoRaw = dataRaw;
             if (dia) doc.diaAgendamento = dia;
             if (crm && !doc.crm) doc.crm = crm;
-            if (doc.status !== 'TREINADO') {
-              doc.status = 'AGENDADO';
-            }
+            if (doc.status !== "TREINADO") doc.status = "AGENDADO";
+            doc.agMatchTipo = res.tipo;
+            doc.agMatchRegra = res.regra;
+            doc.agMatchNomeForms = (rawNome || keyNorm).toUpperCase();
           });
+
+          if (res.tipo === "APROXIMADO") {
+            const ak = `AG|${keyNorm}|${res.cluster.semEsp}`;
+            if (!approxDedup.has(ak)) {
+              approxDedup.add(ak);
+              aproximacoes.push({
+                origem: "Agendamento",
+                nomeForms: (rawNome || keyNorm).toUpperCase(),
+                medicoBase: res.cluster.canonicalName,
+                regra: res.regra,
+                unidadeBase: res.cluster.unidadesList.join(" / ") || "—",
+                data: dia || dataRaw || "—"
+              });
+            }
+          }
         } else {
-          const dedupId = `AG|${keyNorm}`;
-          if (!unmatchedDedup.has(dedupId)) {
-            unmatchedDedup.add(dedupId);
-            unmatchedList.push({
-              origem: 'Agendamento',
-              nome: (rawNome || keyNorm).toUpperCase(),
-              unidade: unidadeForms || '—',
-              crm: crm || '—',
-              dataRaw: dataRaw || '—',
-              diaExtraido: dia || '—'
+          const dk = `AG|${keyNorm}`;
+          if (!divDedup.has(dk)) {
+            divDedup.add(dk);
+            divergencias.push({
+              origem: "Agendamento",
+              profissional: (rawNome || keyNorm).toUpperCase(),
+              unidade: uniForms || "—",
+              crm: crm || "—",
+              data: dataRaw || "—",
+              dia: dia || "",
+              motivo: res.motivo || "Não encontrado na base"
             });
           }
         }
       });
 
-      // 4) Processa frequencia_infiltracao -> status = 'TREINADO' (preserva agendamento se houver!)
-      (frequenciaRows || []).forEach(reg => {
-        const rawNome = String(reg.profissional || '').trim();
-        const keyNorm = normalizarNome(reg.profissional_normalizado || rawNome);
-        if (!keyNorm) return;
+      // Processa FREQUÊNCIA (precedência TREINADO > AGENDADO, preservando data_agendamento)
+      (freqRows || []).forEach(reg => {
+        const rawNome = String(reg.profissional || "").trim();
+        const keyNorm = normalizarTexto(reg.profissional_normalizado || rawNome);
+        if (!keyNorm || keyNorm === "ANONYMOUS") return;
 
-        const dataRaw = String(reg.data_realizacao || '').trim();
+        const dataRaw = String(reg.data_realizacao || "").trim();
         const dia = extrairDia(dataRaw);
-        const crm = String(reg.crm || '').trim().toUpperCase();
-        const unidadeForms = String(reg.unidade || '').trim().toUpperCase();
+        const crm = String(reg.crm || "").trim().toUpperCase();
+        const uniForms = String(reg.unidade || "").trim().toUpperCase();
 
-        const matched = localizarMedicosNaBase(rawNome, reg.profissional_normalizado);
-        if (matched && matched.length > 0) {
-          matched.forEach(doc => {
+        const res = matchFormsRecord(rawNome, reg.profissional_normalizado, crm, uniForms);
+        if (res.status === "MATCH" && res.cluster) {
+          res.cluster.docs.forEach(doc => {
             if (dataRaw) doc.dataTreinamentoRaw = dataRaw;
             if (dia) doc.diaTreinamento = dia;
             if (crm) doc.crm = crm;
-            doc.status = 'TREINADO';
+            doc.status = "TREINADO";
+            doc.trMatchTipo = res.tipo;
+            doc.trMatchRegra = res.regra;
+            doc.trMatchNomeForms = (rawNome || keyNorm).toUpperCase();
           });
+
+          if (res.tipo === "APROXIMADO") {
+            const ak = `FR|${keyNorm}|${res.cluster.semEsp}`;
+            if (!approxDedup.has(ak)) {
+              approxDedup.add(ak);
+              aproximacoes.push({
+                origem: "Frequência",
+                nomeForms: (rawNome || keyNorm).toUpperCase(),
+                medicoBase: res.cluster.canonicalName,
+                regra: res.regra,
+                unidadeBase: res.cluster.unidadesList.join(" / ") || "—",
+                data: dia || dataRaw || "—"
+              });
+            }
+          }
         } else {
-          const dedupId = `FR|${keyNorm}`;
-          if (!unmatchedDedup.has(dedupId)) {
-            unmatchedDedup.add(dedupId);
-            unmatchedList.push({
-              origem: 'Frequência',
-              nome: (rawNome || keyNorm).toUpperCase(),
-              unidade: unidadeForms || '—',
-              crm: crm || '—',
-              dataRaw: dataRaw || '—',
-              diaExtraido: dia || '—'
+          const dk = `FR|${keyNorm}`;
+          if (!divDedup.has(dk)) {
+            divDedup.add(dk);
+            divergencias.push({
+              origem: "Frequência",
+              profissional: (rawNome || keyNorm).toUpperCase(),
+              unidade: uniForms || "—",
+              crm: crm || "—",
+              data: dataRaw || "—",
+              dia: dia || "",
+              motivo: res.motivo || "Não encontrado na base"
             });
           }
         }
       });
 
-      // Ordena lista de divergências por origem e nome
-      unmatchedList.sort((a, b) => a.origem.localeCompare(b.origem) || a.nome.localeCompare(b.nome));
+      aproximacoes.sort((a, b) => a.origem.localeCompare(b.origem) || a.medicoBase.localeCompare(b.medicoBase));
+      divergencias.sort((a, b) => a.origem.localeCompare(b.origem) || a.profissional.localeCompare(b.profissional));
 
       state.doctors = doctors;
-      state.unmatched = unmatchedList;
+      state.aproximacoes = aproximacoes;
+      state.divergencias = divergencias;
 
       updateBanners();
       popularFiltrosCascata();
@@ -2438,42 +2176,42 @@
     }
 
     function updateBanners() {
-      const emptyBanner = document.getElementById('emptyBaseBanner');
-      const unmatchedBanner = document.getElementById('unmatchedBanner');
-      const unmatchedTitle = document.getElementById('unmatchedBannerTitle');
+      const emptyBanner = document.getElementById("emptyBaseBanner");
+      emptyBanner.classList.toggle("hidden", !(state.hasFetchedOnce && state.doctors.length === 0));
 
-      const showEmpty = state.hasFetchedOnce && state.doctors.length === 0;
-      if (emptyBanner) {
-        emptyBanner.classList.toggle('hidden', !showEmpty);
+      const approxBanner = document.getElementById("approxBanner");
+      const approxTitle = document.getElementById("approxBannerTitle");
+      if (state.aproximacoes.length > 0 && state.doctors.length > 0) {
+        const n = state.aproximacoes.length;
+        approxTitle.textContent = `${n} vínculo(s) identificados por nome aproximado — Conferir Aproximações`;
+        approxBanner.classList.remove("hidden");
+      } else {
+        approxBanner.classList.add("hidden");
       }
 
-      if (unmatchedBanner && unmatchedTitle) {
-        const n = state.unmatched.length;
-        if (n > 0 && state.doctors.length > 0) {
-          const label = n === 1 ? 'registro' : 'registros';
-          unmatchedTitle.textContent = `${n} ${label} do Forms sem correspondência exata na base — Ver Lista`;
-          unmatchedBanner.classList.remove('hidden');
-        } else {
-          unmatchedBanner.classList.add('hidden');
-        }
+      const divBanner = document.getElementById("unmatchedBanner");
+      const divTitle = document.getElementById("unmatchedBannerTitle");
+      if (state.divergencias.length > 0 && state.doctors.length > 0) {
+        const n = state.divergencias.length;
+        divTitle.textContent = `${n} registro(s) do Forms sem correspondência na base — Ver Lista`;
+        divBanner.classList.remove("hidden");
+      } else {
+        divBanner.classList.add("hidden");
       }
     }
 
     // =========================================================================
-    // 6. FILTROS EM CASCATA (UF -> FILIAL -> UNIDADE -> DIAS + STATUS + BUSCA)
+    // 7. FILTROS EM CASCATA (UF -> FILIAL -> UNIDADE + DIAS + STATUS + BUSCA)
     // =========================================================================
-
     function getGeoScopedDoctors() {
-      const uf = document.getElementById('fUF').value;
-      const filial = document.getElementById('fFilial').value;
-      const unidade = document.getElementById('fUnidade').value;
-
-      return state.doctors.filter(d => {
-        if (uf && d.uf !== uf) return false;
-        if (filial && d.filial !== filial) return false;
-        if (unidade && d.unidade !== unidade) return false;
-        return true;
-      });
+      const uf = document.getElementById("fUF").value;
+      const filial = document.getElementById("fFilial").value;
+      const unidade = document.getElementById("fUnidade").value;
+      return state.doctors.filter(d =>
+        (!uf || d.uf === uf) &&
+        (!filial || d.filial === filial) &&
+        (!unidade || d.unidade === unidade)
+      );
     }
 
     function popularFiltrosCascata() {
@@ -2484,114 +2222,94 @@
     }
 
     function popularUFs() {
-      const sel = document.getElementById('fUF');
+      const sel = document.getElementById("fUF");
       const prev = sel.value;
-      const ufs = [...new Set(state.doctors.map(d => d.uf).filter(Boolean))].sort();
-
-      sel.innerHTML = '<option value="">Todas as UFs</option>' +
-        ufs.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
-      sel.value = ufs.includes(prev) ? prev : '';
+      const counts = new Map();
+      state.doctors.forEach(d => counts.set(d.uf, (counts.get(d.uf) || 0) + 1));
+      const ufs = Array.from(counts.keys()).filter(Boolean).sort();
+      sel.innerHTML = `<option value="">Todas as UFs (${ufs.length})</option>` +
+        ufs.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)} (${counts.get(u)})</option>`).join("");
+      sel.value = ufs.includes(prev) ? prev : "";
     }
 
     function popularFiliais() {
-      const uf = document.getElementById('fUF').value;
-      const sel = document.getElementById('fFilial');
+      const uf = document.getElementById("fUF").value;
+      const sel = document.getElementById("fFilial");
       const prev = sel.value;
-
-      const subset = uf ? state.doctors.filter(d => d.uf === uf) : state.doctors;
-      const filiais = [...new Set(subset.map(d => d.filial).filter(Boolean))].sort();
-
-      sel.innerHTML = '<option value="">Todas as Filiais</option>' +
-        filiais.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
-      sel.value = filiais.includes(prev) ? prev : '';
+      const sub = uf ? state.doctors.filter(d => d.uf === uf) : state.doctors;
+      const counts = new Map();
+      sub.forEach(d => counts.set(d.filial, (counts.get(d.filial) || 0) + 1));
+      const list = Array.from(counts.keys()).filter(Boolean).sort();
+      sel.innerHTML = `<option value="">Todas as Filiais (${list.length})</option>` +
+        list.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)} (${counts.get(f)})</option>`).join("");
+      sel.value = list.includes(prev) ? prev : "";
     }
 
     function popularUnidades() {
-      const uf = document.getElementById('fUF').value;
-      const filial = document.getElementById('fFilial').value;
-      const sel = document.getElementById('fUnidade');
+      const uf = document.getElementById("fUF").value;
+      const filial = document.getElementById("fFilial").value;
+      const sel = document.getElementById("fUnidade");
       const prev = sel.value;
-
-      let subset = state.doctors;
-      if (uf) subset = subset.filter(d => d.uf === uf);
-      if (filial) subset = subset.filter(d => d.filial === filial);
-
-      const unidades = [...new Set(subset.map(d => d.unidade).filter(Boolean))].sort();
-
-      sel.innerHTML = '<option value="">Todas as Unidades</option>' +
-        unidades.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
-      sel.value = unidades.includes(prev) ? prev : '';
+      let sub = state.doctors;
+      if (uf) sub = sub.filter(d => d.uf === uf);
+      if (filial) sub = sub.filter(d => d.filial === filial);
+      const counts = new Map();
+      sub.forEach(d => counts.set(d.unidade, (counts.get(d.unidade) || 0) + 1));
+      const list = Array.from(counts.keys()).filter(Boolean).sort();
+      sel.innerHTML = `<option value="">Todas as Unidades (${list.length})</option>` +
+        list.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)} (${counts.get(u)})</option>`).join("");
+      sel.value = list.includes(prev) ? prev : "";
     }
 
-    /**
-     * Popula os dropdowns "Agendados por Dia" e "Treinamento por Dia" em ordem cronológica,
-     * refletindo a contagem exata de médicos dentro do recorte atual de UF / Filial / Unidade.
-     */
     function popularDiasDropdowns() {
       const scoped = getGeoScopedDoctors();
-      const selAg = document.getElementById('fDiaAgendamento');
-      const selTr = document.getElementById('fDiaTreinamento');
+      const selAg = document.getElementById("fDiaAgendamento");
+      const selTr = document.getElementById("fDiaTreinamento");
       const prevAg = selAg.value;
       const prevTr = selTr.value;
 
-      const countAg = new Map();
-      const countTr = new Map();
-
+      const cAg = new Map();
+      const cTr = new Map();
       scoped.forEach(d => {
-        if (d.diaAgendamento) {
-          countAg.set(d.diaAgendamento, (countAg.get(d.diaAgendamento) || 0) + 1);
-        }
-        if (d.diaTreinamento) {
-          countTr.set(d.diaTreinamento, (countTr.get(d.diaTreinamento) || 0) + 1);
-        }
+        if (d.diaAgendamento) cAg.set(d.diaAgendamento, (cAg.get(d.diaAgendamento) || 0) + 1);
+        if (d.diaTreinamento) cTr.set(d.diaTreinamento, (cTr.get(d.diaTreinamento) || 0) + 1);
       });
 
-      const diasAg = Array.from(countAg.keys()).sort((a, b) => chaveOrdenacaoDia(a).localeCompare(chaveOrdenacaoDia(b)));
-      const diasTr = Array.from(countTr.keys()).sort((a, b) => chaveOrdenacaoDia(a).localeCompare(chaveOrdenacaoDia(b)));
+      const diasAg = Array.from(cAg.keys()).sort((a, b) => chaveOrdenacaoDia(a).localeCompare(chaveOrdenacaoDia(b)));
+      const diasTr = Array.from(cTr.keys()).sort((a, b) => chaveOrdenacaoDia(a).localeCompare(chaveOrdenacaoDia(b)));
 
       selAg.innerHTML = '<option value="">Todos os dias</option>' +
-        diasAg.map(dia => {
-          const qtd = countAg.get(dia);
-          return `<option value="${escapeHtml(dia)}">${escapeHtml(dia)} (${pluralMedico(qtd)})</option>`;
-        }).join('');
-      selAg.value = diasAg.includes(prevAg) ? prevAg : '';
+        diasAg.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${pluralMedico(cAg.get(d))})</option>`).join("");
+      selAg.value = diasAg.includes(prevAg) ? prevAg : "";
 
       selTr.innerHTML = '<option value="">Todos os dias</option>' +
-        diasTr.map(dia => {
-          const qtd = countTr.get(dia);
-          return `<option value="${escapeHtml(dia)}">${escapeHtml(dia)} (${pluralMedico(qtd)})</option>`;
-        }).join('');
-      selTr.value = diasTr.includes(prevTr) ? prevTr : '';
+        diasTr.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${pluralMedico(cTr.get(d))})</option>`).join("");
+      selTr.value = diasTr.includes(prevTr) ? prevTr : "";
     }
 
     function limparFiltros() {
-      document.getElementById('fUF').value = '';
-      document.getElementById('fFilial').value = '';
-      document.getElementById('fUnidade').value = '';
-      document.getElementById('fStatus').value = '';
-      document.getElementById('fDiaAgendamento').value = '';
-      document.getElementById('fDiaTreinamento').value = '';
-      document.getElementById('fBusca').value = '';
+      ["fUF", "fFilial", "fUnidade", "fStatus", "fDiaAgendamento", "fDiaTreinamento", "fBusca"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
       popularFiltrosCascata();
       aplicarFiltros();
     }
 
     function aplicarFiltros() {
-      const uf = document.getElementById('fUF').value;
-      const filial = document.getElementById('fFilial').value;
-      const unidade = document.getElementById('fUnidade').value;
-      const status = document.getElementById('fStatus').value;
-      const diaAg = document.getElementById('fDiaAgendamento').value;
-      const diaTr = document.getElementById('fDiaTreinamento').value;
-      const buscaRaw = document.getElementById('fBusca').value.trim();
-      const buscaNorm = normalizarNome(buscaRaw);
+      const uf = document.getElementById("fUF").value;
+      const filial = document.getElementById("fFilial").value;
+      const unidade = document.getElementById("fUnidade").value;
+      const status = document.getElementById("fStatus").value;
+      const diaAg = document.getElementById("fDiaAgendamento").value;
+      const diaTr = document.getElementById("fDiaTreinamento").value;
+      const buscaRaw = document.getElementById("fBusca").value.trim();
+      const buscaNorm = normalizarTexto(buscaRaw);
 
-      // Destaque visual nos controles com filtro ativo
-      ['fUF', 'fFilial', 'fUnidade', 'fStatus', 'fDiaAgendamento', 'fDiaTreinamento'].forEach(id => {
+      ["fUF", "fFilial", "fUnidade", "fStatus", "fDiaAgendamento", "fDiaTreinamento"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.classList.toggle('active-filter', Boolean(el.value));
+        if (el) el.classList.toggle("active-filter", Boolean(el.value));
       });
-      document.getElementById('fBusca').classList.toggle('active-filter', Boolean(buscaRaw));
+      document.getElementById("fBusca").classList.toggle("active-filter", Boolean(buscaRaw));
 
       state.filtered = state.doctors.filter(doc => {
         if (uf && doc.uf !== uf) return false;
@@ -2601,7 +2319,7 @@
         if (diaAg && doc.diaAgendamento !== diaAg) return false;
         if (diaTr && doc.diaTreinamento !== diaTr) return false;
         if (buscaNorm) {
-          const hay = normalizarNome(`${doc.profissional} ${doc.unidade} ${doc.filial} ${doc.crm}`);
+          const hay = normalizarTexto(`${doc.profissional} ${doc.unidade} ${doc.filial} ${doc.crm}`);
           if (!hay.includes(buscaNorm)) return false;
         }
         return true;
@@ -2614,71 +2332,54 @@
     }
 
     function renderActiveChips() {
-      const bar = document.getElementById('activeChipsBar');
-      if (!bar) return;
-
+      const bar = document.getElementById("activeChipsBar");
       const chips = [];
-      const uf = document.getElementById('fUF').value;
-      const filial = document.getElementById('fFilial').value;
-      const unidade = document.getElementById('fUnidade').value;
-      const status = document.getElementById('fStatus').value;
-      const diaAg = document.getElementById('fDiaAgendamento').value;
-      const diaTr = document.getElementById('fDiaTreinamento').value;
-      const busca = document.getElementById('fBusca').value.trim();
+      const uf = document.getElementById("fUF").value;
+      const filial = document.getElementById("fFilial").value;
+      const unidade = document.getElementById("fUnidade").value;
+      const status = document.getElementById("fStatus").value;
+      const diaAg = document.getElementById("fDiaAgendamento").value;
+      const diaTr = document.getElementById("fDiaTreinamento").value;
+      const busca = document.getElementById("fBusca").value.trim();
 
-      if (uf) chips.push({ key: 'uf', label: `UF: ${uf}`, cls: '' });
-      if (filial) chips.push({ key: 'filial', label: `Filial: ${filial}`, cls: '' });
-      if (unidade) chips.push({ key: 'unidade', label: `Unidade: ${unidade}`, cls: '' });
-      if (status) chips.push({ key: 'status', label: `Status: ${status}`, cls: status === 'TREINADO' ? 'chip-emerald' : (status === 'AGENDADO' ? 'chip-amber' : '') });
-      if (diaAg) chips.push({ key: 'diaAg', label: `Agendados no dia: ${diaAg}`, cls: 'chip-amber' });
-      if (diaTr) chips.push({ key: 'diaTr', label: `Treinamento no dia: ${diaTr}`, cls: 'chip-emerald' });
-      if (busca) chips.push({ key: 'busca', label: `Busca: "${busca}"`, cls: '' });
+      if (uf) chips.push({ key: "uf", label: `UF: ${uf}`, cls: "" });
+      if (filial) chips.push({ key: "filial", label: `Filial: ${filial}`, cls: "" });
+      if (unidade) chips.push({ key: "unidade", label: `Unidade: ${unidade}`, cls: "" });
+      if (status) chips.push({ key: "status", label: `Status: ${status}`, cls: status === "TREINADO" ? "chip-emerald" : (status === "AGENDADO" ? "chip-amber" : "") });
+      if (diaAg) chips.push({ key: "diaAg", label: `Agendados no dia: ${diaAg}`, cls: "chip-amber" });
+      if (diaTr) chips.push({ key: "diaTr", label: `Treinamento no dia: ${diaTr}`, cls: "chip-emerald" });
+      if (busca) chips.push({ key: "busca", label: `Busca: "${busca}"`, cls: "" });
 
-      if (chips.length === 0) {
-        bar.classList.add('hidden');
-        bar.innerHTML = '';
+      if (!chips.length) {
+        bar.classList.add("hidden");
+        bar.innerHTML = "";
         return;
       }
 
-      bar.classList.remove('hidden');
+      bar.classList.remove("hidden");
       bar.innerHTML = '<span class="chips-label">Filtros ativos:</span>' +
         chips.map(c => `
           <span class="filter-chip ${c.cls}">
             <span>${escapeHtml(c.label)}</span>
-            <button type="button" class="chip-remove" data-clear-filter="${escapeHtml(c.key)}" aria-label="Remover filtro ${escapeHtml(c.label)}">×</button>
+            <button type="button" class="chip-remove" data-clear-filter="${escapeHtml(c.key)}" aria-label="Remover filtro">×</button>
           </span>
-        `).join('');
+        `).join("");
     }
 
     function removerFiltroIndividual(key) {
-      if (key === 'uf') {
-        document.getElementById('fUF').value = '';
-        popularFiliais();
-        popularUnidades();
-        popularDiasDropdowns();
-      } else if (key === 'filial') {
-        document.getElementById('fFilial').value = '';
-        popularUnidades();
-        popularDiasDropdowns();
-      } else if (key === 'unidade') {
-        document.getElementById('fUnidade').value = '';
-        popularDiasDropdowns();
-      } else if (key === 'status') {
-        document.getElementById('fStatus').value = '';
-      } else if (key === 'diaAg') {
-        document.getElementById('fDiaAgendamento').value = '';
-      } else if (key === 'diaTr') {
-        document.getElementById('fDiaTreinamento').value = '';
-      } else if (key === 'busca') {
-        document.getElementById('fBusca').value = '';
-      }
+      if (key === "uf") { document.getElementById("fUF").value = ""; popularFiliais(); popularUnidades(); popularDiasDropdowns(); }
+      else if (key === "filial") { document.getElementById("fFilial").value = ""; popularUnidades(); popularDiasDropdowns(); }
+      else if (key === "unidade") { document.getElementById("fUnidade").value = ""; popularDiasDropdowns(); }
+      else if (key === "status") document.getElementById("fStatus").value = "";
+      else if (key === "diaAg") document.getElementById("fDiaAgendamento").value = "";
+      else if (key === "diaTr") document.getElementById("fDiaTreinamento").value = "";
+      else if (key === "busca") document.getElementById("fBusca").value = "";
       aplicarFiltros();
     }
 
     // =========================================================================
-    // 7. RENDERIZAÇÃO SEGURA (KPIs, GRÁFICOS SVG/HTML E QUADRO DIÁRIO)
+    // 8. RENDERIZAÇÃO (KPIs, 4 GRÁFICOS PUROS E TABELA PAGINADA)
     // =========================================================================
-
     function renderAllSafe() {
       try {
         renderKPIs();
@@ -2688,21 +2389,17 @@
         renderDailyBreakdown();
         renderTable();
       } catch (err) {
-        console.error('Erro ao renderizar dashboard:', err);
-        showToast('Erro interno ao renderizar visualização.', 'error');
+        registerError("Render", err);
       }
     }
 
     function renderKPIs() {
       const total = state.filtered.length;
-      let tr = 0;
-      let ag = 0;
-      let pe = 0;
-
+      let tr = 0, ag = 0, pe = 0;
       for (let i = 0; i < total; i++) {
         const s = state.filtered[i].status;
-        if (s === 'TREINADO') tr++;
-        else if (s === 'AGENDADO') ag++;
+        if (s === "TREINADO") tr++;
+        else if (s === "AGENDADO") ag++;
         else pe++;
       }
 
@@ -2710,83 +2407,74 @@
       const pAg = total > 0 ? (ag / total) * 100 : 0;
       const pPe = total > 0 ? (pe / total) * 100 : 0;
 
-      document.getElementById('kpiTotal').textContent = total.toLocaleString('pt-BR');
-      document.getElementById('kpiTotalPct').textContent = total > 0 ? '100,0%' : '0,0%';
-      document.getElementById('barTotal').style.width = total > 0 ? '100%' : '0%';
+      document.getElementById("kpiTotal").textContent = total.toLocaleString("pt-BR");
+      document.getElementById("kpiTotalPct").textContent = total > 0 ? "100,0%" : "0,0%";
+      document.getElementById("barTotal").style.width = total > 0 ? "100%" : "0%";
 
-      document.getElementById('kpiTreinados').textContent = tr.toLocaleString('pt-BR');
-      document.getElementById('kpiTreinadosPct').textContent = formatPct(pTr);
-      document.getElementById('barTreinados').style.width = `${pTr}%`;
+      document.getElementById("kpiTreinados").textContent = tr.toLocaleString("pt-BR");
+      document.getElementById("kpiTreinadosPct").textContent = formatPct(pTr);
+      document.getElementById("barTreinados").style.width = `${pTr}%`;
 
-      document.getElementById('kpiAgendados').textContent = ag.toLocaleString('pt-BR');
-      document.getElementById('kpiAgendadosPct').textContent = formatPct(pAg);
-      document.getElementById('barAgendados').style.width = `${pAg}%`;
+      document.getElementById("kpiAgendados").textContent = ag.toLocaleString("pt-BR");
+      document.getElementById("kpiAgendadosPct").textContent = formatPct(pAg);
+      document.getElementById("barAgendados").style.width = `${pAg}%`;
 
-      document.getElementById('kpiPendentes').textContent = pe.toLocaleString('pt-BR');
-      document.getElementById('kpiPendentesPct').textContent = formatPct(pPe);
-      document.getElementById('barPendentes').style.width = `${pPe}%`;
+      document.getElementById("kpiPendentes").textContent = pe.toLocaleString("pt-BR");
+      document.getElementById("kpiPendentesPct").textContent = formatPct(pPe);
+      document.getElementById("barPendentes").style.width = `${pPe}%`;
     }
 
     function renderDonutChart() {
-      const container = document.getElementById('chartDonut');
+      const container = document.getElementById("chartDonut");
       const total = state.filtered.length;
-
       if (total === 0) {
         container.innerHTML = '<div class="empty-chart">Nenhum médico encontrado no recorte atual.</div>';
         return;
       }
 
-      let tr = 0;
-      let ag = 0;
-      let pe = 0;
+      let tr = 0, ag = 0, pe = 0;
       state.filtered.forEach(d => {
-        if (d.status === 'TREINADO') tr++;
-        else if (d.status === 'AGENDADO') ag++;
+        if (d.status === "TREINADO") tr++;
+        else if (d.status === "AGENDADO") ag++;
         else pe++;
       });
 
-      const pTr = (tr / total) * 100;
-      const pAg = (ag / total) * 100;
-      const pPe = (pe / total) * 100;
+      const pTr = (tr / total) * 100, pAg = (ag / total) * 100, pPe = (pe / total) * 100;
       const adesao = ((tr + ag) / total) * 100;
-
-      const r = 56;
-      const circ = 2 * Math.PI * r;
-      const lenTr = (pTr / 100) * circ;
-      const lenAg = (pAg / 100) * circ;
-      const lenPe = (pPe / 100) * circ;
+      const r = 56, circ = 2 * Math.PI * r;
+      const lenTr = (pTr / 100) * circ, lenAg = (pAg / 100) * circ, lenPe = (pPe / 100) * circ;
 
       container.innerHTML = `
-        <svg width="186" height="186" viewBox="0 0 150 150" role="img" aria-label="Resumo Geral de Conclusão">
-          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="18"></circle>
-          ${pe > 0 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="#94A3B8" stroke-width="18"
+        <svg width="184" height="184" viewBox="0 0 150 150" role="img" aria-label="Resumo Geral de Conclusão">
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="18"></circle>
+          ${pe > 0 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="#94a3b8" stroke-width="18"
             stroke-dasharray="${lenPe.toFixed(2)} ${circ.toFixed(2)}"
             stroke-dashoffset="${(-(lenTr + lenAg)).toFixed(2)}"
-            transform="rotate(-90 75 75)"></circle>` : ''}
-          ${ag > 0 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="#D97706" stroke-width="18"
+            transform="rotate(-90 75 75)"></circle>` : ""}
+          ${ag > 0 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="#d97706" stroke-width="18"
             stroke-dasharray="${lenAg.toFixed(2)} ${circ.toFixed(2)}"
             stroke-dashoffset="${(-lenTr).toFixed(2)}"
-            transform="rotate(-90 75 75)"></circle>` : ''}
+            transform="rotate(-90 75 75)"></circle>` : ""}
           ${tr > 0 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="#059669" stroke-width="18"
             stroke-dasharray="${lenTr.toFixed(2)} ${circ.toFixed(2)}"
             stroke-dashoffset="0"
-            transform="rotate(-90 75 75)"></circle>` : ''}
-          <text x="75" y="71" text-anchor="middle" font-size="20" font-weight="800" fill="#0B2545">${formatPct(adesao)}</text>
-          <text x="75" y="88" text-anchor="middle" font-size="8.8" font-weight="700" fill="#64748B">ADESÃO (TR + AG)</text>
+            transform="rotate(-90 75 75)"></circle>` : ""}
+          <text x="75" y="71" text-anchor="middle" font-size="20" font-weight="800" fill="#0f2942">${formatPct(adesao)}</text>
+          <text x="75" y="88" text-anchor="middle" font-size="8.6" font-weight="700" fill="#64748b">ADESÃO (TR + AG)</text>
         </svg>
         <div class="donut-legend-grid">
           <div class="donut-stat" data-status-toggle="TREINADO" title="Filtrar por Treinados">
-            <div class="donut-stat-num" style="color: var(--emerald);">${tr.toLocaleString('pt-BR')}</div>
+            <div class="donut-stat-num" style="color: var(--emerald);">${tr.toLocaleString("pt-BR")}</div>
             <div class="donut-stat-pct">${formatPct(pTr)}</div>
             <div class="donut-stat-lbl">Treinados</div>
           </div>
           <div class="donut-stat" data-status-toggle="AGENDADO" title="Filtrar por Agendados">
-            <div class="donut-stat-num" style="color: var(--amber);">${ag.toLocaleString('pt-BR')}</div>
+            <div class="donut-stat-num" style="color: var(--amber);">${ag.toLocaleString("pt-BR")}</div>
             <div class="donut-stat-pct">${formatPct(pAg)}</div>
             <div class="donut-stat-lbl">Agendados</div>
           </div>
           <div class="donut-stat" data-status-toggle="PENDENTE" title="Filtrar por Pendentes">
-            <div class="donut-stat-num" style="color: var(--slate);">${pe.toLocaleString('pt-BR')}</div>
+            <div class="donut-stat-num" style="color: var(--slate);">${pe.toLocaleString("pt-BR")}</div>
             <div class="donut-stat-pct">${formatPct(pPe)}</div>
             <div class="donut-stat-lbl">Pendentes</div>
           </div>
@@ -2795,39 +2483,34 @@
     }
 
     function renderUFChart() {
-      const container = document.getElementById('chartUF');
-      const selectedUF = document.getElementById('fUF').value;
-
+      const container = document.getElementById("chartUF");
+      const selectedUF = document.getElementById("fUF").value;
       const byUF = new Map();
+
       state.filtered.forEach(d => {
-        if (!byUF.has(d.uf)) {
-          byUF.set(d.uf, { uf: d.uf, tr: 0, ag: 0, pe: 0, total: 0 });
-        }
-        const entry = byUF.get(d.uf);
-        if (d.status === 'TREINADO') entry.tr++;
-        else if (d.status === 'AGENDADO') entry.ag++;
-        else entry.pe++;
-        entry.total++;
+        if (!byUF.has(d.uf)) byUF.set(d.uf, { uf: d.uf, tr: 0, ag: 0, pe: 0, total: 0 });
+        const e = byUF.get(d.uf);
+        if (d.status === "TREINADO") e.tr++;
+        else if (d.status === "AGENDADO") e.ag++;
+        else e.pe++;
+        e.total++;
       });
 
       const list = Array.from(byUF.values()).sort((a, b) => b.total - a.total || a.uf.localeCompare(b.uf));
-      if (list.length === 0) {
+      if (!list.length) {
         container.innerHTML = '<div class="empty-chart">Nenhum estado encontrado para o filtro atual.</div>';
         return;
       }
 
       const maxTotal = Math.max(...list.map(x => x.total), 1);
-
       container.innerHTML = list.map(item => {
         const wTr = (item.tr / maxTotal) * 100;
         const wAg = (item.ag / maxTotal) * 100;
         const wPe = (item.pe / maxTotal) * 100;
         const adesao = Math.round(((item.tr + item.ag) / item.total) * 100);
-        const activeCls = selectedUF === item.uf ? 'active' : '';
-        const tooltip = `${item.uf}: ${item.tr} Treinados | ${item.ag} Agendados | ${item.pe} Pendentes (Total: ${item.total})`;
-
+        const cls = selectedUF === item.uf ? "active" : "";
         return `
-          <div class="uf-row ${activeCls}" data-uf-toggle="${escapeHtml(item.uf)}" title="${escapeHtml(tooltip)}">
+          <div class="uf-row ${cls}" data-uf-toggle="${escapeHtml(item.uf)}" title="${escapeHtml(`${item.uf}: ${item.tr} Treinados | ${item.ag} Agendados | ${item.pe} Pendentes`)}">
             <span class="uf-code">${escapeHtml(item.uf)}</span>
             <div class="stacked-track">
               <div class="seg-tr" style="width: ${wTr.toFixed(2)}%;"></div>
@@ -2837,44 +2520,35 @@
             <span class="uf-meta">${item.tr + item.ag}/${item.total} (${adesao}%)</span>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
     function renderTopUnitsChart() {
-      const container = document.getElementById('chartTopUnits');
-      const selectedUnit = document.getElementById('fUnidade').value;
-
+      const container = document.getElementById("chartTopUnits");
+      const selectedUnit = document.getElementById("fUnidade").value;
       const byUnit = new Map();
+
       state.filtered.forEach(d => {
         const key = `${d.unidade}||${d.uf}`;
-        if (!byUnit.has(key)) {
-          byUnit.set(key, { unidade: d.unidade, uf: d.uf, tr: 0, ag: 0, pe: 0, total: 0 });
-        }
-        const entry = byUnit.get(key);
-        if (d.status === 'TREINADO') entry.tr++;
-        else if (d.status === 'AGENDADO') entry.ag++;
-        else entry.pe++;
-        entry.total++;
+        if (!byUnit.has(key)) byUnit.set(key, { unidade: d.unidade, uf: d.uf, tr: 0, ag: 0, pe: 0, total: 0 });
+        const e = byUnit.get(key);
+        if (d.status === "TREINADO") e.tr++;
+        else if (d.status === "AGENDADO") e.ag++;
+        else e.pe++;
+        e.total++;
       });
 
-      const top10 = Array.from(byUnit.values())
-        .sort((a, b) => b.total - a.total || a.unidade.localeCompare(b.unidade))
-        .slice(0, 10);
-
-      if (top10.length === 0) {
+      const top10 = Array.from(byUnit.values()).sort((a, b) => b.total - a.total || a.unidade.localeCompare(b.unidade)).slice(0, 10);
+      if (!top10.length) {
         container.innerHTML = '<div class="empty-chart">Nenhuma unidade encontrada para o filtro atual.</div>';
         return;
       }
 
       container.innerHTML = top10.map(u => {
-        const pTr = (u.tr / u.total) * 100;
-        const pAg = (u.ag / u.total) * 100;
-        const pPe = (u.pe / u.total) * 100;
-        const activeCls = selectedUnit === u.unidade ? 'active' : '';
-        const tooltip = `${u.unidade} (${u.uf}): ${u.tr} Treinados | ${u.ag} Agendados | ${u.pe} Pendentes (Total: ${u.total})`;
-
+        const pTr = (u.tr / u.total) * 100, pAg = (u.ag / u.total) * 100, pPe = (u.pe / u.total) * 100;
+        const cls = selectedUnit === u.unidade ? "active" : "";
         return `
-          <div class="unit-row ${activeCls}" data-unit-toggle="${escapeHtml(u.unidade)}" data-unit-uf="${escapeHtml(u.uf)}" title="${escapeHtml(tooltip)}">
+          <div class="unit-row ${cls}" data-unit-toggle="${escapeHtml(u.unidade)}" data-unit-uf="${escapeHtml(u.uf)}" title="${escapeHtml(`${u.unidade} (${u.uf}): ${u.tr} Treinados | ${u.ag} Agendados | ${u.pe} Pendentes`)}">
             <div class="unit-top">
               <div class="unit-name-wrap">
                 <span class="uf-mini-badge">${escapeHtml(u.uf)}</span>
@@ -2889,228 +2563,143 @@
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    /**
-     * Renderiza o Card 4 ("Agendados e Treinados por Dia"):
-     * - Agrupa todos os dias distintos de agendamento e treinamento em ordem cronológica
-     *   dentro do escopo atual (UF / Filial / Unidade / Status / Busca), preservando os dias
-     *   visíveis para troca rápida mesmo quando um dia específico está filtrado.
-     * - Exibe barras agrupadas, botões clicáveis para filtrar por dia e nota sutil "+X fora da base".
-     */
     function renderDailyBreakdown() {
-      const container = document.getElementById('chartDaily');
-      if (!container) return;
+      const container = document.getElementById("chartDaily");
+      const uf = document.getElementById("fUF").value;
+      const filial = document.getElementById("fFilial").value;
+      const unidade = document.getElementById("fUnidade").value;
+      const status = document.getElementById("fStatus").value;
+      const buscaNorm = normalizarTexto(document.getElementById("fBusca").value.trim());
+      const activeDiaAg = document.getElementById("fDiaAgendamento").value;
+      const activeDiaTr = document.getElementById("fDiaTreinamento").value;
+      const isGlobal = !uf && !filial && !unidade && !status && !buscaNorm;
 
-      const uf = document.getElementById('fUF').value;
-      const filial = document.getElementById('fFilial').value;
-      const unidade = document.getElementById('fUnidade').value;
-      const status = document.getElementById('fStatus').value;
-      const buscaNorm = normalizarNome(document.getElementById('fBusca').value.trim());
-      const activeDiaAg = document.getElementById('fDiaAgendamento').value;
-      const activeDiaTr = document.getElementById('fDiaTreinamento').value;
-      const isGlobalScope = !uf && !filial && !unidade && !status && !buscaNorm;
-
-      // Recorte sem o filtro de dia para que o gestor consiga alternar entre dias com 1 clique
       const scopeDocs = state.doctors.filter(doc => {
         if (uf && doc.uf !== uf) return false;
         if (filial && doc.filial !== filial) return false;
         if (unidade && doc.unidade !== unidade) return false;
         if (status && doc.status !== status) return false;
-        if (buscaNorm) {
-          const hay = normalizarNome(`${doc.profissional} ${doc.unidade} ${doc.filial} ${doc.crm}`);
-          if (!hay.includes(buscaNorm)) return false;
-        }
+        if (buscaNorm && !normalizarTexto(`${doc.profissional} ${doc.unidade} ${doc.filial} ${doc.crm}`).includes(buscaNorm)) return false;
         return true;
       });
 
       const dayMap = new Map();
       function ensureDay(dia) {
-        if (!dayMap.has(dia)) {
-          dayMap.set(dia, { dia: dia, ag: 0, tr: 0, unmatchedAg: 0, unmatchedTr: 0 });
-        }
+        if (!dayMap.has(dia)) dayMap.set(dia, { dia, ag: 0, tr: 0, unmatchedAg: 0, unmatchedTr: 0 });
         return dayMap.get(dia);
       }
 
       scopeDocs.forEach(doc => {
-        if (doc.diaAgendamento) {
-          ensureDay(doc.diaAgendamento).ag += 1;
-        }
-        if (doc.diaTreinamento) {
-          ensureDay(doc.diaTreinamento).tr += 1;
-        }
+        if (doc.diaAgendamento) ensureDay(doc.diaAgendamento).ag++;
+        if (doc.diaTreinamento) ensureDay(doc.diaTreinamento).tr++;
       });
 
-      // Contabiliza registros fora da base por dia (exibidos como nota informativa no recorte geral)
-      if (isGlobalScope) {
-        state.unmatched.forEach(u => {
-          if (!u.diaExtraido || u.diaExtraido === '—') return;
-          const entry = ensureDay(u.diaExtraido);
-          if (u.origem === 'Agendamento') entry.unmatchedAg += 1;
-          else if (u.origem === 'Frequência') entry.unmatchedTr += 1;
+      if (isGlobal) {
+        state.divergencias.forEach(u => {
+          if (!u.dia) return;
+          const e = ensureDay(u.dia);
+          if (u.origem === "Agendamento") e.unmatchedAg++;
+          else if (u.origem === "Frequência") e.unmatchedTr++;
         });
       }
 
-      let days = Array.from(dayMap.values()).sort((a, b) =>
-        chaveOrdenacaoDia(a.dia).localeCompare(chaveOrdenacaoDia(b.dia))
-      );
+      let days = Array.from(dayMap.values()).sort((a, b) => chaveOrdenacaoDia(a.dia).localeCompare(chaveOrdenacaoDia(b.dia)));
+      if (state.dailyMode === "ag") days = days.filter(d => d.ag > 0 || d.unmatchedAg > 0);
+      else if (state.dailyMode === "tr") days = days.filter(d => d.tr > 0 || d.unmatchedTr > 0);
 
-      // Aplica o modo das abas ("Todos os Dias", "Só Agendamentos", "Só Treinamentos")
-      if (state.dailyMode === 'ag') {
-        days = days.filter(d => d.ag > 0 || d.unmatchedAg > 0);
-      } else if (state.dailyMode === 'tr') {
-        days = days.filter(d => d.tr > 0 || d.unmatchedTr > 0);
-      }
-
-      if (days.length === 0) {
-        const msg = state.dailyMode === 'tr'
-          ? 'Nenhum treinamento registrado por dia no recorte atual.'
-          : (state.dailyMode === 'ag'
-            ? 'Nenhum agendamento registrado por dia no recorte atual.'
-            : 'Nenhum agendamento ou treinamento registrado por dia no recorte atual.');
-        container.innerHTML = `<div class="empty-chart">${escapeHtml(msg)}</div>`;
+      if (!days.length) {
+        container.innerHTML = '<div class="empty-chart">Nenhum agendamento ou treinamento registrado por dia no recorte atual.</div>';
         return;
       }
 
-      const maxVal = Math.max(
-        1,
-        ...days.map(d => {
-          if (state.dailyMode === 'ag') return d.ag;
-          if (state.dailyMode === 'tr') return d.tr;
-          return Math.max(d.ag, d.tr);
-        })
-      );
+      const maxVal = Math.max(1, ...days.map(d => state.dailyMode === "ag" ? d.ag : (state.dailyMode === "tr" ? d.tr : Math.max(d.ag, d.tr))));
 
       container.innerHTML = days.map(item => {
         const wk = obterDiaSemana(item.dia);
         const wAg = item.ag > 0 ? Math.max(4, (item.ag / maxVal) * 100) : 0;
         const wTr = item.tr > 0 ? Math.max(4, (item.tr / maxVal) * 100) : 0;
-
         const isSelAg = activeDiaAg === item.dia;
         const isSelTr = activeDiaTr === item.dia;
-        const isActiveRow = isSelAg || isSelTr;
-
-        const foraCount = state.dailyMode === 'ag'
-          ? item.unmatchedAg
-          : (state.dailyMode === 'tr' ? item.unmatchedTr : (item.unmatchedAg + item.unmatchedTr));
-
-        const showAg = state.dailyMode === 'all' || state.dailyMode === 'ag';
-        const showTr = state.dailyMode === 'all' || state.dailyMode === 'tr';
+        const fora = state.dailyMode === "ag" ? item.unmatchedAg : (state.dailyMode === "tr" ? item.unmatchedTr : (item.unmatchedAg + item.unmatchedTr));
+        const showAg = state.dailyMode === "all" || state.dailyMode === "ag";
+        const showTr = state.dailyMode === "all" || state.dailyMode === "tr";
 
         return `
-          <div class="daily-row ${isActiveRow ? 'active-day' : ''}">
+          <div class="daily-row ${isSelAg || isSelTr ? "active-day" : ""}">
             <div class="daily-date-col">
               <div class="daily-date-main">
                 <span>${escapeHtml(item.dia)}</span>
-                ${wk ? `<span class="weekday-tag">${escapeHtml(wk)}</span>` : ''}
+                ${wk ? `<span class="weekday-tag">${escapeHtml(wk)}</span>` : ""}
               </div>
-              ${foraCount > 0 ? `
-                <button type="button" class="daily-unmatched-note" data-open-unmatched="1" title="Ver registros fora da base neste dia">
-                  +${foraCount} fora da base
-                </button>
-              ` : ''}
+              ${fora > 0 ? `<button type="button" class="daily-unmatched-note" data-open-unmatched="1">+${fora} fora da base</button>` : ""}
             </div>
-
             <div class="daily-bars-col">
-              ${showAg ? `
-                <div class="daily-bar-line">
-                  <span class="daily-bar-lbl">Agendados</span>
-                  <div class="daily-bar-track">
-                    <div class="daily-bar-fill ag" style="width: ${wAg.toFixed(1)}%;"></div>
-                  </div>
-                </div>
-              ` : ''}
-              ${showTr ? `
-                <div class="daily-bar-line">
-                  <span class="daily-bar-lbl">Treinados</span>
-                  <div class="daily-bar-track">
-                    <div class="daily-bar-fill tr" style="width: ${wTr.toFixed(1)}%;"></div>
-                  </div>
-                </div>
-              ` : ''}
+              ${showAg ? `<div class="daily-bar-line"><span class="daily-bar-lbl">Agendados</span><div class="daily-bar-track"><div class="daily-bar-fill ag" style="width: ${wAg.toFixed(1)}%;"></div></div></div>` : ""}
+              ${showTr ? `<div class="daily-bar-line"><span class="daily-bar-lbl">Treinados</span><div class="daily-bar-track"><div class="daily-bar-fill tr" style="width: ${wTr.toFixed(1)}%;"></div></div></div>` : ""}
             </div>
-
             <div class="daily-actions-col">
-              ${showAg ? `
-                <button type="button"
-                  class="day-pill-btn pill-ag ${isSelAg ? 'selected' : ''} ${item.ag === 0 ? 'is-zero' : ''}"
-                  data-filter-dia-ag="${escapeHtml(item.dia)}"
-                  ${item.ag === 0 ? 'disabled' : ''}
-                  title="${isSelAg ? 'Clique para remover o filtro deste dia' : 'Filtrar médicos agendados neste dia'}">
-                  ${item.ag.toLocaleString('pt-BR')} ${item.ag === 1 ? 'agendado' : 'agendados'}
-                </button>
-              ` : ''}
-              ${showTr ? `
-                <button type="button"
-                  class="day-pill-btn pill-tr ${isSelTr ? 'selected' : ''} ${item.tr === 0 ? 'is-zero' : ''}"
-                  data-filter-dia-tr="${escapeHtml(item.dia)}"
-                  ${item.tr === 0 ? 'disabled' : ''}
-                  title="${isSelTr ? 'Clique para remover o filtro deste dia' : 'Filtrar médicos treinados neste dia'}">
-                  ${item.tr.toLocaleString('pt-BR')} ${item.tr === 1 ? 'treinado' : 'treinados'}
-                </button>
-              ` : ''}
+              ${showAg ? `<button type="button" class="day-pill-btn pill-ag ${isSelAg ? "selected" : ""} ${item.ag === 0 ? "is-zero" : ""}" data-filter-dia-ag="${escapeHtml(item.dia)}" ${item.ag === 0 ? "disabled" : ""}>${item.ag} ${item.ag === 1 ? "agendado" : "agendados"}</button>` : ""}
+              ${showTr ? `<button type="button" class="day-pill-btn pill-tr ${isSelTr ? "selected" : ""} ${item.tr === 0 ? "is-zero" : ""}" data-filter-dia-tr="${escapeHtml(item.dia)}" ${item.tr === 0 ? "disabled" : ""}>${item.tr} ${item.tr === 1 ? "treinado" : "treinados"}</button>` : ""}
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
     // =========================================================================
-    // 8. ORDENAÇÃO, PAGINAÇÃO E TABELA NOMINAL
+    // 9. ORDENAÇÃO, PAGINAÇÃO E TABELA NOMINAL
     // =========================================================================
-
     function ordenarPor(col) {
-      if (state.sortCol === col) {
-        state.sortDir *= -1;
-      } else {
-        state.sortCol = col;
-        state.sortDir = 1;
-      }
+      if (state.sortCol === col) state.sortDir *= -1;
+      else { state.sortCol = col; state.sortDir = 1; }
       sortFiltered();
       renderTable();
     }
 
     function sortFiltered() {
-      const col = state.sortCol;
-      const dir = state.sortDir;
-
+      const col = state.sortCol, dir = state.sortDir;
       state.filtered.sort((a, b) => {
-        let va = '';
-        let vb = '';
-
-        if (col === 'diaAgendamento' || col === 'diaTreinamento') {
+        let va = "", vb = "";
+        if (col === "diaAgendamento" || col === "diaTreinamento") {
           va = chaveOrdenacaoDia(a[col]);
           vb = chaveOrdenacaoDia(b[col]);
         } else {
-          va = normalizarNome(a[col] || '');
-          vb = normalizarNome(b[col] || '');
+          va = normalizarTexto(a[col] || "");
+          vb = normalizarTexto(b[col] || "");
         }
-
         if (va < vb) return -1 * dir;
         if (va > vb) return 1 * dir;
         return a.profissional.localeCompare(b.profissional);
       });
     }
 
-    function updateSortIndicators() {
-      document.querySelectorAll('thead th[data-col]').forEach(th => {
-        const col = th.getAttribute('data-col');
-        const span = document.getElementById('si_' + col);
-        if (col === state.sortCol) {
-          th.classList.add('sorted');
-          if (span) span.textContent = state.sortDir === 1 ? '↑' : '↓';
-        } else {
-          th.classList.remove('sorted');
-          if (span) span.textContent = '↕';
-        }
-      });
+    function getMatchInfoForDoc(doc) {
+      if (doc.status === "TREINADO" && doc.trMatchTipo) {
+        return { tipo: doc.trMatchTipo, regra: doc.trMatchRegra, nomeForms: doc.trMatchNomeForms };
+      }
+      if (doc.agMatchTipo) {
+        return { tipo: doc.agMatchTipo, regra: doc.agMatchRegra, nomeForms: doc.agMatchNomeForms };
+      }
+      return { tipo: "BASE", regra: "", nomeForms: "" };
     }
 
     function renderTable() {
-      updateSortIndicators();
+      document.querySelectorAll("thead th[data-col]").forEach(th => {
+        const col = th.getAttribute("data-col");
+        const span = document.getElementById("si_" + col);
+        if (col === state.sortCol) {
+          th.classList.add("sorted");
+          if (span) span.textContent = state.sortDir === 1 ? "↑" : "↓";
+        } else {
+          th.classList.remove("sorted");
+          if (span) span.textContent = "↕";
+        }
+      });
 
-      const tbody = document.getElementById('tableBody');
+      const tbody = document.getElementById("tableBody");
       const totalFiltered = state.filtered.length;
       const totalBase = state.doctors.length;
       const totalPages = Math.max(1, Math.ceil(totalFiltered / state.pageSize));
@@ -3120,66 +2709,102 @@
       const end = Math.min(start + state.pageSize, totalFiltered);
       const slice = state.filtered.slice(start, end);
 
-      const counterEl = document.getElementById('tableCounter');
-      if (counterEl) {
-        if (!state.hasFetchedOnce) {
-          counterEl.textContent = 'Aguardando sincronização com o Supabase...';
-        } else if (totalFiltered === 0) {
-          counterEl.textContent = `Mostrando 0 de ${totalBase.toLocaleString('pt-BR')} médicos`;
-        } else {
-          counterEl.textContent = `Mostrando ${totalFiltered.toLocaleString('pt-BR')} de ${totalBase.toLocaleString('pt-BR')} médicos (exibindo ${start + 1}–${end})`;
-        }
-      }
+      document.getElementById("tableCounter").textContent = !state.hasFetchedOnce
+        ? "Aguardando sincronização com o Supabase..."
+        : (totalFiltered === 0
+          ? `Mostrando 0 de ${totalBase.toLocaleString("pt-BR")} médicos`
+          : `Mostrando ${totalFiltered.toLocaleString("pt-BR")} de ${totalBase.toLocaleString("pt-BR")} médicos (exibindo ${start + 1}–${end})`);
 
-      document.getElementById('paginationInfo').textContent = `Página ${state.page} de ${totalPages}`;
-      document.getElementById('btnPrev').disabled = state.page <= 1;
-      document.getElementById('btnNext').disabled = state.page >= totalPages;
+      document.getElementById("paginationInfo").textContent = `Página ${state.page} de ${totalPages}`;
+      document.getElementById("btnPrev").disabled = state.page <= 1;
+      document.getElementById("btnNext").disabled = state.page >= totalPages;
 
-      if (slice.length === 0) {
-        const emptyMsg = !state.hasFetchedOnce && state.lastError
-          ? 'Falha ao conectar ao Supabase. Clique em "Diagnóstico" no cabeçalho para ver detalhes.'
-          : (totalBase === 0
-            ? 'Nenhum registro encontrado em base_ortopedistas_infiltracao.'
-            : 'Nenhum ortopedista corresponde aos filtros selecionados.');
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 30px; color: var(--text-muted);">${escapeHtml(emptyMsg)}</td></tr>`;
+      if (!slice.length) {
+        const msg = !state.hasFetchedOnce && state.lastError
+          ? "Falha ao conectar ao Supabase. Clique no selo vermelho no cabeçalho para ver o diagnóstico."
+          : (totalBase === 0 ? "Nenhum registro encontrado em base_ortopedistas_infiltracao." : "Nenhum ortopedista corresponde aos filtros selecionados.");
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 30px; color: var(--text-muted);">${escapeHtml(msg)}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = slice.map(doc => {
+        const mi = getMatchInfoForDoc(doc);
+        const approxBadge = mi.tipo === "APROXIMADO"
+          ? `<span class="badge-approx" title="${escapeHtml(`Forms: "${mi.nomeForms}" (${mi.regra})`)}">~ aprox.</span>`
+          : "";
         const agCell = doc.diaAgendamento
           ? `<span class="date-chip ag" title="${escapeHtml(doc.dataAgendamentoRaw || doc.diaAgendamento)}">${escapeHtml(doc.diaAgendamento)}</span>`
           : '<span class="date-muted">—</span>';
-
         const trCell = doc.diaTreinamento
           ? `<span class="date-chip tr" title="${escapeHtml(doc.dataTreinamentoRaw || doc.diaTreinamento)}">${escapeHtml(doc.diaTreinamento)}</span>`
           : '<span class="date-muted">—</span>';
 
         return `
           <tr>
-            <td style="font-weight: 700;">${escapeHtml(doc.profissional)}</td>
-            <td style="font-weight: 800; color: var(--navy);">${escapeHtml(doc.uf)}</td>
+            <td style="font-weight: 800; color: var(--navy-1);">${escapeHtml(doc.uf)}</td>
             <td>${escapeHtml(doc.filial)}</td>
             <td>${escapeHtml(doc.unidade)}</td>
-            <td style="font-variant-numeric: tabular-nums;">${escapeHtml(doc.crm || '—')}</td>
-            <td><span class="pill-status pill-${escapeHtml(doc.status)}">${escapeHtml(doc.status)}</span></td>
+            <td style="font-weight: 700;">${escapeHtml(doc.profissional)}</td>
+            <td style="font-variant-numeric: tabular-nums;">${escapeHtml(doc.crm || "—")}</td>
+            <td><span class="pill-status pill-${escapeHtml(doc.status)}">${escapeHtml(doc.status)}</span>${approxBadge}</td>
             <td>${agCell}</td>
             <td>${trCell}</td>
           </tr>
         `;
-      }).join('');
+      }).join("");
     }
 
     // =========================================================================
-    // 9. EXPORTAÇÃO CSV (UTF-8 BOM + DELIMITADOR ";" PARA EXCEL PT-BR)
+    // 10. MODAIS & EXPORTAÇÃO CSV (UTF-8 BOM + ";")
     // =========================================================================
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function renderApproxModalBody() {
+      const q = normalizarTexto(document.getElementById("approxSearch").value);
+      const list = q
+        ? state.aproximacoes.filter(a => normalizarTexto(`${a.origem} ${a.nomeForms} ${a.medicoBase} ${a.regra} ${a.unidadeBase}`).includes(q))
+        : state.aproximacoes;
+
+      document.getElementById("approxModalCount").textContent = `${list.length} de ${state.aproximacoes.length} vínculo(s)`;
+      document.getElementById("approxTableBody").innerHTML = list.map(a => `
+        <tr>
+          <td><span class="pill-status ${a.origem === "Frequência" ? "pill-TREINADO" : "pill-AGENDADO"}">${escapeHtml(a.origem)}</span></td>
+          <td style="font-weight: 700;">${escapeHtml(a.nomeForms)}</td>
+          <td style="font-weight: 700; color: var(--sky-text);">${escapeHtml(a.medicoBase)}</td>
+          <td><span class="badge-approx" style="margin-left: 0; cursor: default;">${escapeHtml(a.regra)}</span></td>
+          <td>${escapeHtml(a.unidadeBase)}</td>
+          <td style="white-space: nowrap;">${escapeHtml(a.data)}</td>
+        </tr>
+      `).join("") || '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Nenhum registro encontrado.</td></tr>';
+    }
+
+    function renderUnmatchedModalBody() {
+      const q = normalizarTexto(document.getElementById("unmatchedSearch").value);
+      const list = q
+        ? state.divergencias.filter(u => normalizarTexto(`${u.origem} ${u.profissional} ${u.unidade} ${u.crm} ${u.motivo}`).includes(q))
+        : state.divergencias;
+
+      document.getElementById("unmatchedModalCount").textContent = `${list.length} de ${state.divergencias.length} registro(s)`;
+      document.getElementById("unmatchedTableBody").innerHTML = list.map(u => `
+        <tr>
+          <td><span class="pill-status ${u.origem === "Frequência" ? "pill-TREINADO" : "pill-AGENDADO"}">${escapeHtml(u.origem)}</span></td>
+          <td style="font-weight: 700;">${escapeHtml(u.profissional)}</td>
+          <td>${escapeHtml(u.unidade)}</td>
+          <td style="font-variant-numeric: tabular-nums;">${escapeHtml(u.crm)}</td>
+          <td style="white-space: nowrap;">${escapeHtml(u.dia || u.data)}</td>
+          <td><span class="pill-status pill-AGENDADO">${escapeHtml(u.motivo)}</span></td>
+        </tr>
+      `).join("") || '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Nenhum registro encontrado.</td></tr>';
+    }
 
     function downloadCsv(matrix, filename) {
       const lines = matrix.map(row =>
-        row.map(cell => `"${String(cell === null || cell === undefined ? '' : cell).replace(/"/g, '""')}"`).join(';')
+        row.map(c => `"${String(c === null || c === undefined ? "" : c).replace(/"/g, '""')}"`).join(";")
       );
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
@@ -3189,347 +2814,202 @@
     }
 
     function exportarCsvFiltrado() {
-      if (state.filtered.length === 0) {
-        showToast('Não há registros no filtro atual para exportar.', 'warning');
+      if (!state.filtered.length) {
+        showToast("Não há registros no filtro atual para exportar.", "warning");
         return;
       }
-
-      const header = [
-        'Profissional',
-        'UF',
-        'Filial',
-        'Unidade',
-        'CRM',
-        'Status',
-        'Dia Agendamento',
-        'Data Agendamento (Completa)',
-        'Dia Treinamento',
-        'Data Treinamento (Completa)'
-      ];
-
-      const rows = state.filtered.map(d => [
-        d.profissional,
-        d.uf,
-        d.filial,
-        d.unidade,
-        d.crm || '',
-        d.status,
-        d.diaAgendamento || '',
-        d.dataAgendamentoRaw || '',
-        d.diaTreinamento || '',
-        d.dataTreinamentoRaw || ''
-      ]);
-
+      const header = ["UF", "Filial", "Unidade", "Profissional", "CRM", "Status", "Data Agendamento", "Data Treinamento", "Tipo Cruzamento", "Regra Cruzamento"];
+      const rows = state.filtered.map(d => {
+        const mi = getMatchInfoForDoc(d);
+        return [
+          d.uf, d.filial, d.unidade, d.profissional, d.crm || "", d.status,
+          d.dataAgendamentoRaw || d.diaAgendamento || "",
+          d.dataTreinamentoRaw || d.diaTreinamento || "",
+          mi.tipo, mi.regra
+        ];
+      });
       const stamp = new Date().toISOString().slice(0, 10);
       downloadCsv([header, ...rows], `protocolos_infiltracao_${stamp}.csv`);
-      showToast(`CSV exportado com ${state.filtered.length.toLocaleString('pt-BR')} médicos.`, 'success');
+      showToast(`CSV exportado com ${rows.length.toLocaleString("pt-BR")} médicos.`, "success");
+    }
+
+    function exportarCsvAproximacoes() {
+      if (!state.aproximacoes.length) return;
+      const header = ["Origem", "Nome no Forms", "Médico na Base", "Regra / Similaridade", "Unidade (Base)", "Data"];
+      const rows = state.aproximacoes.map(a => [a.origem, a.nomeForms, a.medicoBase, a.regra, a.unidadeBase, a.data]);
+      downloadCsv([header, ...rows], `aproximacoes_infiltracao_${new Date().toISOString().slice(0, 10)}.csv`);
+      showToast(`Aproximações exportadas (${rows.length}).`, "success");
     }
 
     function exportarCsvDivergencias() {
-      if (state.unmatched.length === 0) {
-        showToast('Não há divergências para exportar.', 'warning');
-        return;
-      }
-
-      const header = ['Origem', 'Nome no Forms', 'Clinica/Unidade', 'CRM', 'Dia Extraido', 'Data Completa (Forms)'];
-      const rows = state.unmatched.map(u => [
-        u.origem,
-        u.nome,
-        u.unidade,
-        u.crm,
-        u.diaExtraido,
-        u.dataRaw
-      ]);
-
-      const stamp = new Date().toISOString().slice(0, 10);
-      downloadCsv([header, ...rows], `divergencias_forms_infiltracao_${stamp}.csv`);
-      showToast(`Lista de divergências exportada (${state.unmatched.length} registros).`, 'success');
+      if (!state.divergencias.length) return;
+      const header = ["Origem", "Nome (Forms)", "Clínica / Unidade", "CRM", "Data", "Motivo"];
+      const rows = state.divergencias.map(u => [u.origem, u.profissional, u.unidade, u.crm, u.data, u.motivo]);
+      downloadCsv([header, ...rows], `divergencias_infiltracao_${new Date().toISOString().slice(0, 10)}.csv`);
+      showToast(`Divergências exportadas (${rows.length}).`, "success");
     }
 
     // =========================================================================
-    // 10. MODAIS (DIVERGÊNCIAS E DIAGNÓSTICO)
+    // 11. EVENTOS & INICIALIZAÇÃO
     // =========================================================================
-
-    function openUnmatchedModal() {
-      const tbody = document.getElementById('unmatchedTableBody');
-      const countEl = document.getElementById('unmatchedModalCount');
-
-      countEl.textContent = `${state.unmatched.length} ${state.unmatched.length === 1 ? 'registro' : 'registros'} sem correspondência exata`;
-
-      tbody.innerHTML = state.unmatched.map(item => `
-        <tr>
-          <td>
-            <span class="pill-status ${item.origem === 'Frequência' ? 'pill-TREINADO' : 'pill-AGENDADO'}">
-              ${escapeHtml(item.origem)}
-            </span>
-          </td>
-          <td style="font-weight: 700;">${escapeHtml(item.nome)}</td>
-          <td>${escapeHtml(item.unidade)}</td>
-          <td style="font-variant-numeric: tabular-nums;">${escapeHtml(item.crm)}</td>
-          <td>
-            <span class="date-chip ${item.origem === 'Frequência' ? 'tr' : 'ag'}" title="${escapeHtml(item.dataRaw)}">
-              ${escapeHtml(item.diaExtraido)}
-            </span>
-            ${item.dataRaw && item.dataRaw !== item.diaExtraido && item.dataRaw !== '—'
-              ? `<div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(item.dataRaw)}</div>`
-              : ''}
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('modalUnmatched').classList.add('open');
-    }
-
-    function closeUnmatchedModal() {
-      document.getElementById('modalUnmatched').classList.remove('open');
-    }
-
-    function openErrorModal() {
-      const pre = document.getElementById('errorDetailsContent');
-      const ts = document.getElementById('errorTimestamp');
-      const link = document.getElementById('diagEndpointLink');
-
-      if (pre) pre.textContent = state.lastError || 'Nenhum erro registrado.';
-      if (ts) ts.textContent = state.lastErrorTime ? `Ocorrência: ${state.lastErrorTime}` : '—';
-      if (link) {
-        const testUrl = `${SUPABASE_URL}/rest/v1/base_ortopedistas_infiltracao?select=profissional&limit=1&apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}`;
-        link.href = testUrl;
-        link.textContent = testUrl;
-      }
-
-      document.getElementById('modalError').classList.add('open');
-    }
-
-    function closeErrorModal() {
-      document.getElementById('modalError').classList.remove('open');
-    }
-
-    // =========================================================================
-    // 11. CONTAGEM REGRESSIVA (60s) & EVENT LISTENERS SEGUROS (DELEGAÇÃO)
-    // =========================================================================
-
     function updateCountdownDisplay() {
-      const pill = document.getElementById('countdownPill');
-      if (!pill) return;
-      pill.textContent = state.isSyncing ? 'Sincronizando...' : `Próx. sync em ${state.countdown}s`;
-    }
-
-    function startAutoSyncTimer() {
-      setInterval(() => {
-        if (state.isSyncing) return;
-        state.countdown -= 1;
-        if (state.countdown <= 0) {
-          syncSupabase(false);
-        } else {
-          updateCountdownDisplay();
-        }
-      }, 1000);
+      const pill = document.getElementById("countdownPill");
+      if (pill) pill.textContent = state.isSyncing ? "Sincronizando..." : `Próx. sync em ${state.countdown}s`;
     }
 
     function bindEvents() {
-      // Botões do cabeçalho e ações gerais
-      document.getElementById('btnRefresh').addEventListener('click', () => syncSupabase(true));
-      document.getElementById('btnExportHeader').addEventListener('click', exportarCsvFiltrado);
-      document.getElementById('btnExportTable').addEventListener('click', exportarCsvFiltrado);
-      document.getElementById('btnCheckEmptyBase').addEventListener('click', () => syncSupabase(true));
-      document.getElementById('btnLimparFiltros').addEventListener('click', limparFiltros);
+      document.getElementById("btnRefresh").addEventListener("click", () => syncSupabase(true));
+      document.getElementById("btnCheckEmptyBase").addEventListener("click", () => syncSupabase(true));
+      document.getElementById("btnExportHeader").addEventListener("click", exportarCsvFiltrado);
+      document.getElementById("btnExportTable").addEventListener("click", exportarCsvFiltrado);
+      document.getElementById("btnExportApprox").addEventListener("click", exportarCsvAproximacoes);
+      document.getElementById("btnExportUnmatched").addEventListener("click", exportarCsvDivergencias);
+      document.getElementById("btnLimparFiltros").addEventListener("click", limparFiltros);
 
-      // Badge de status / Diagnóstico
-      document.getElementById('btnErrorDetails').addEventListener('click', e => {
-        e.stopPropagation();
-        openErrorModal();
-      });
-      document.getElementById('statusPill').addEventListener('click', () => {
-        if (state.lastError) openErrorModal();
+      document.getElementById("statusPill").addEventListener("click", () => {
+        document.getElementById("errorDetailsContent").textContent = state.lastError || "Conexão normal com o Supabase. Nenhum erro registrado.";
+        document.getElementById("errorTimestamp").textContent = state.lastErrorTime ? `Último erro: ${state.lastErrorTime}` : "Status: OK";
+        openModal("modalError");
       });
 
-      // Banner de divergências
-      const bannerUnmatched = document.getElementById('unmatchedBanner');
-      bannerUnmatched.addEventListener('click', openUnmatchedModal);
-      bannerUnmatched.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openUnmatchedModal();
-        }
+      document.getElementById("btnRetrySync").addEventListener("click", () => {
+        closeModal("modalError");
+        syncSupabase(true);
       });
 
-      // Filtros em cascata
-      document.getElementById('fUF').addEventListener('change', () => {
-        popularFiliais();
-        popularUnidades();
-        popularDiasDropdowns();
-        aplicarFiltros();
+      document.getElementById("approxBanner").addEventListener("click", () => {
+        document.getElementById("approxSearch").value = "";
+        renderApproxModalBody();
+        openModal("modalApprox");
+      });
+      document.getElementById("approxSearch").addEventListener("input", renderApproxModalBody);
+
+      document.getElementById("unmatchedBanner").addEventListener("click", () => {
+        document.getElementById("unmatchedSearch").value = "";
+        renderUnmatchedModalBody();
+        openModal("modalUnmatched");
+      });
+      document.getElementById("unmatchedSearch").addEventListener("input", renderUnmatchedModalBody);
+
+      document.getElementById("fUF").addEventListener("change", () => { popularFiliais(); popularUnidades(); popularDiasDropdowns(); aplicarFiltros(); });
+      document.getElementById("fFilial").addEventListener("change", () => { popularUnidades(); popularDiasDropdowns(); aplicarFiltros(); });
+      document.getElementById("fUnidade").addEventListener("change", () => { popularDiasDropdowns(); aplicarFiltros(); });
+      document.getElementById("fStatus").addEventListener("change", aplicarFiltros);
+      document.getElementById("fDiaAgendamento").addEventListener("change", aplicarFiltros);
+      document.getElementById("fDiaTreinamento").addEventListener("change", aplicarFiltros);
+      document.getElementById("fBusca").addEventListener("input", aplicarFiltros);
+
+      document.getElementById("activeChipsBar").addEventListener("click", e => {
+        const btn = e.target.closest("[data-clear-filter]");
+        if (btn) removerFiltroIndividual(btn.getAttribute("data-clear-filter"));
       });
 
-      document.getElementById('fFilial').addEventListener('change', () => {
-        popularUnidades();
-        popularDiasDropdowns();
-        aplicarFiltros();
-      });
-
-      document.getElementById('fUnidade').addEventListener('change', () => {
-        popularDiasDropdowns();
-        aplicarFiltros();
-      });
-
-      document.getElementById('fStatus').addEventListener('change', aplicarFiltros);
-      document.getElementById('fDiaAgendamento').addEventListener('change', aplicarFiltros);
-      document.getElementById('fDiaTreinamento').addEventListener('change', aplicarFiltros);
-      document.getElementById('fBusca').addEventListener('input', aplicarFiltros);
-
-      // Remoção individual de chips ativos
-      document.getElementById('activeChipsBar').addEventListener('click', e => {
-        const btn = e.target.closest('[data-clear-filter]');
-        if (!btn) return;
-        removerFiltroIndividual(btn.getAttribute('data-clear-filter'));
-      });
-
-      // Interação no Donut (clique em Treinados / Agendados / Pendentes)
-      document.getElementById('chartDonut').addEventListener('click', e => {
-        const stat = e.target.closest('[data-status-toggle]');
+      document.getElementById("chartDonut").addEventListener("click", e => {
+        const stat = e.target.closest("[data-status-toggle]");
         if (!stat) return;
-        const st = stat.getAttribute('data-status-toggle');
-        const sel = document.getElementById('fStatus');
-        sel.value = sel.value === st ? '' : st;
+        const st = stat.getAttribute("data-status-toggle");
+        const sel = document.getElementById("fStatus");
+        sel.value = sel.value === st ? "" : st;
         aplicarFiltros();
       });
 
-      // Interação no Gráfico de UF
-      document.getElementById('chartUF').addEventListener('click', e => {
-        const row = e.target.closest('[data-uf-toggle]');
+      document.getElementById("chartUF").addEventListener("click", e => {
+        const row = e.target.closest("[data-uf-toggle]");
         if (!row) return;
-        const uf = row.getAttribute('data-uf-toggle');
-        const sel = document.getElementById('fUF');
-        sel.value = sel.value === uf ? '' : uf;
-        popularFiliais();
-        popularUnidades();
-        popularDiasDropdowns();
-        aplicarFiltros();
+        const uf = row.getAttribute("data-uf-toggle");
+        const sel = document.getElementById("fUF");
+        sel.value = sel.value === uf ? "" : uf;
+        popularFiliais(); popularUnidades(); popularDiasDropdowns(); aplicarFiltros();
       });
 
-      // Interação no Gráfico Top 10 Unidades
-      document.getElementById('chartTopUnits').addEventListener('click', e => {
-        const row = e.target.closest('[data-unit-toggle]');
+      document.getElementById("chartTopUnits").addEventListener("click", e => {
+        const row = e.target.closest("[data-unit-toggle]");
         if (!row) return;
-        const unidade = row.getAttribute('data-unit-toggle');
-        const uf = row.getAttribute('data-unit-uf');
-        const selUF = document.getElementById('fUF');
-        const selFilial = document.getElementById('fFilial');
-        const selUnidade = document.getElementById('fUnidade');
-
-        if (selUnidade.value === unidade) {
-          selUnidade.value = '';
-        } else {
-          if (uf && selUF.value && selUF.value !== uf) {
-            selUF.value = uf;
-            popularFiliais();
-          }
-          selFilial.value = '';
-          popularUnidades();
-          selUnidade.value = unidade;
+        const uni = row.getAttribute("data-unit-toggle");
+        const uf = row.getAttribute("data-unit-uf");
+        const selUF = document.getElementById("fUF");
+        const selFil = document.getElementById("fFilial");
+        const selUni = document.getElementById("fUnidade");
+        if (selUni.value === uni) selUni.value = "";
+        else {
+          if (uf && selUF.value && selUF.value !== uf) { selUF.value = uf; popularFiliais(); }
+          selFil.value = ""; popularUnidades(); selUni.value = uni;
         }
-        popularDiasDropdowns();
-        aplicarFiltros();
+        popularDiasDropdowns(); aplicarFiltros();
       });
 
-      // Abas do Card 4 ("Todos os Dias", "Só Agendamentos", "Só Treinamentos")
-      document.getElementById('dailyTabs').addEventListener('click', e => {
-        const btn = e.target.closest('[data-mode]');
+      document.getElementById("dailyTabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-mode]");
         if (!btn) return;
-        state.dailyMode = btn.getAttribute('data-mode') || 'all';
-        document.querySelectorAll('#dailyTabs .tab-btn').forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        state.dailyMode = btn.getAttribute("data-mode") || "all";
+        document.querySelectorAll("#dailyTabs .tab-btn").forEach(b => {
+          const act = b === btn;
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
         });
         renderDailyBreakdown();
       });
 
-      // Cliques no Card 4 (filtrar por dia de agendamento, dia de treinamento ou abrir divergências)
-      document.getElementById('chartDaily').addEventListener('click', e => {
-        const btnUnm = e.target.closest('[data-open-unmatched]');
-        if (btnUnm) {
-          openUnmatchedModal();
+      document.getElementById("chartDaily").addEventListener("click", e => {
+        if (e.target.closest("[data-open-unmatched]")) {
+          document.getElementById("unmatchedSearch").value = "";
+          renderUnmatchedModalBody();
+          openModal("modalUnmatched");
           return;
         }
-
-        const btnAg = e.target.closest('[data-filter-dia-ag]');
-        if (btnAg && !btnAg.disabled) {
-          const dia = btnAg.getAttribute('data-filter-dia-ag');
-          const sel = document.getElementById('fDiaAgendamento');
-          sel.value = sel.value === dia ? '' : dia;
+        const bAg = e.target.closest("[data-filter-dia-ag]");
+        if (bAg && !bAg.disabled) {
+          const dia = bAg.getAttribute("data-filter-dia-ag");
+          const sel = document.getElementById("fDiaAgendamento");
+          sel.value = sel.value === dia ? "" : dia;
           aplicarFiltros();
           return;
         }
-
-        const btnTr = e.target.closest('[data-filter-dia-tr]');
-        if (btnTr && !btnTr.disabled) {
-          const dia = btnTr.getAttribute('data-filter-dia-tr');
-          const sel = document.getElementById('fDiaTreinamento');
-          sel.value = sel.value === dia ? '' : dia;
+        const bTr = e.target.closest("[data-filter-dia-tr]");
+        if (bTr && !bTr.disabled) {
+          const dia = bTr.getAttribute("data-filter-dia-tr");
+          const sel = document.getElementById("fDiaTreinamento");
+          sel.value = sel.value === dia ? "" : dia;
           aplicarFiltros();
         }
       });
 
-      // Ordenação da tabela nominal
-      document.querySelectorAll('thead th[data-col]').forEach(th => {
-        th.addEventListener('click', () => {
-          ordenarPor(th.getAttribute('data-col'));
-        });
+      document.querySelectorAll("thead th[data-col]").forEach(th => {
+        th.addEventListener("click", () => ordenarPor(th.getAttribute("data-col")));
       });
 
-      // Paginação
-      document.getElementById('pageSizeSelect').addEventListener('change', () => {
-        state.pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10) || 25;
+      document.getElementById("pageSizeSelect").addEventListener("change", () => {
+        state.pageSize = parseInt(document.getElementById("pageSizeSelect").value, 10) || 25;
         state.page = 1;
         renderTable();
       });
 
-      document.getElementById('btnPrev').addEventListener('click', () => {
-        if (state.page > 1) {
-          state.page -= 1;
-          renderTable();
-        }
+      document.getElementById("btnPrev").addEventListener("click", () => { if (state.page > 1) { state.page--; renderTable(); } });
+      document.getElementById("btnNext").addEventListener("click", () => {
+        const maxP = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
+        if (state.page < maxP) { state.page++; renderTable(); }
       });
 
-      document.getElementById('btnNext').addEventListener('click', () => {
-        const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
-        if (state.page < totalPages) {
-          state.page += 1;
-          renderTable();
-        }
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
-
-      // Modais
-      document.getElementById('btnCloseUnmatchedTop').addEventListener('click', closeUnmatchedModal);
-      document.getElementById('btnCloseUnmatchedBot').addEventListener('click', closeUnmatchedModal);
-      document.getElementById('btnExportUnmatched').addEventListener('click', exportarCsvDivergencias);
-      document.getElementById('modalUnmatched').addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeUnmatchedModal();
+      document.querySelectorAll(".modal-backdrop").forEach(m => {
+        m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
       });
-
-      document.getElementById('btnCloseErrorTop').addEventListener('click', closeErrorModal);
-      document.getElementById('btnCloseErrorBot').addEventListener('click', closeErrorModal);
-      document.getElementById('btnRetrySync').addEventListener('click', () => {
-        closeErrorModal();
-        syncSupabase(true);
-      });
-      document.getElementById('modalError').addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeErrorModal();
-      });
-
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          closeUnmatchedModal();
-          closeErrorModal();
-        }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener("DOMContentLoaded", () => {
       bindEvents();
       updateCountdownDisplay();
-      startAutoSyncTimer();
+      setInterval(() => {
+        if (state.isSyncing) return;
+        state.countdown -= 1;
+        if (state.countdown <= 0) syncSupabase(false);
+        else updateCountdownDisplay();
+      }, 1000);
       syncSupabase(false);
     });
   </script>
