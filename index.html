@@ -2179,15 +2179,9 @@
       const emptyBanner = document.getElementById("emptyBaseBanner");
       emptyBanner.classList.toggle("hidden", !(state.hasFetchedOnce && state.doctors.length === 0));
 
+      // Banner azul de aproximações mantido oculto na interface
       const approxBanner = document.getElementById("approxBanner");
-      const approxTitle = document.getElementById("approxBannerTitle");
-      if (state.aproximacoes.length > 0 && state.doctors.length > 0) {
-        const n = state.aproximacoes.length;
-        approxTitle.textContent = `${n} vínculo(s) identificados por nome aproximado — Conferir Aproximações`;
-        approxBanner.classList.remove("hidden");
-      } else {
-        approxBanner.classList.add("hidden");
-      }
+      if (approxBanner) approxBanner.classList.add("hidden");
 
       const divBanner = document.getElementById("unmatchedBanner");
       const divTitle = document.getElementById("unmatchedBannerTitle");
